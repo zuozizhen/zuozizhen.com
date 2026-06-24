@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import styles from "@/styles/globals.css?url";
 import terminalStyles from "@/styles/terminal.css?url";
+import { useEffect } from "react";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -47,6 +48,7 @@ export const Route = createRootRoute({
 function RootDocument() {
   return (
     <Document>
+      <OpenPanelClient />
       <Navbar />
       <main>
         <Outlet />
@@ -54,6 +56,14 @@ function RootDocument() {
       <Footer />
     </Document>
   );
+}
+
+function OpenPanelClient() {
+  useEffect(() => {
+    void import("@/openpanel");
+  }, []);
+
+  return null;
 }
 
 function Document({ children }: { children: React.ReactNode }) {
