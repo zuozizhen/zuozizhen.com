@@ -221,6 +221,7 @@
   z-index: 20;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
   padding: 6px 16px;
   background: rgba(13, 13, 13, 0.92);

@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { desc } from "drizzle-orm";
 import { env } from "cloudflare:workers";
+import { createDb } from "@/db/client";
+import { chatLogs } from "@/db/schema";
 import { buildSystemPrompt } from "@/lib/chat-prompt";
 
 type ChatMessage = {
@@ -8,6 +11,7 @@ type ChatMessage = {
 };
 
 type ChatRequestBody = {
+  sessionId?: string;
   messages?: ChatMessage[];
 };
 
@@ -24,6 +28,30 @@ type UpstreamPayload = {
 };
 
 const encoder = new TextEncoder();
+let tableEnsured = false;
+
+async function ensureChatLogsTable(db?: D1Database) {
+  if (!db || tableEnsured) return;
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS chat_logs (
+        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+        session_id TEXT NOT NULL,
+        question TEXT NOT NULL,
+        answer TEXT NOT NULL,
+        model TEXT NOT NULL,
+        ip TEXT,
+        location TEXT,
+        user_agent TEXT,
+        created_at INTEGER NOT NULL
+      )`,
+    )
+    .run();
+  await db
+    .prepare(`CREATE INDEX IF NOT EXISTS idx_chat_logs_created_at ON chat_logs(created_at DESC)`)
+    .run();
+  tableEnsured = true;
+}
 
 function sseEvent(name: string, payload: unknown) {
   return encoder.encode(`event: ${name}\ndata: ${JSON.stringify(payload)}\n\n`);
@@ -80,15 +108,56 @@ export const Route = createFileRoute("/api/chat")({
   server: {
     handlers: {
       POST: ({ request }) => handleChat(request),
-      GET: () => new Response("Method Not Allowed", { status: 405 }),
+      GET: ({ request }) => handleGetChatLogs(request),
     },
   },
 });
+
+async function handleGetChatLogs(request: Request) {
+  const workerEnv = env as Env;
+  const url = new URL(request.url);
+  const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+  const adminKey = (workerEnv.CHAT_ADMIN_KEY ?? process.env.CHAT_ADMIN_KEY ?? "").trim();
+
+  const authHeader = request.headers.get("authorization") ?? "";
+  const bearerKey = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+  const queryKey = (url.searchParams.get("key") ?? "").trim();
+  const providedKey = bearerKey || queryKey;
+
+  const authorized = adminKey ? providedKey === adminKey : isLocal;
+  if (!authorized) {
+    return Response.json(
+      {
+        error: adminKey
+          ? "密钥验证未通过，请输入正确的 CHAT_ADMIN_KEY"
+          : "线上环境请先配置 CHAT_ADMIN_KEY 环境变量后再查看访客提问记录",
+      },
+      { status: 401 },
+    );
+  }
+
+  if (!workerEnv.DB) {
+    return Response.json({ error: "D1 数据库未绑定" }, { status: 500 });
+  }
+
+  await ensureChatLogsTable(workerEnv.DB);
+  const db = createDb(workerEnv.DB);
+  const logs = await db.select().from(chatLogs).orderBy(desc(chatLogs.id)).limit(100);
+
+  return Response.json({ count: logs.length, logs });
+}
 
 async function handleChat(request: Request) {
   const workerEnv = env as Env;
   const stream = new TransformStream();
   const writer = stream.writable.getWriter();
+
+  const ip =
+    request.headers.get("cf-connecting-ip") ??
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    null;
+  const location = request.headers.get("cf-ipcountry") ?? null;
+  const userAgent = request.headers.get("user-agent") ?? null;
 
   const response = new Response(stream.readable, {
     headers: {
@@ -106,6 +175,11 @@ async function handleChat(request: Request) {
         await writer.write(sseEvent("error", { message: "消息不能为空" }));
         return;
       }
+
+      const sessionId =
+        typeof body.sessionId === "string" && body.sessionId.trim()
+          ? body.sessionId.trim().slice(0, 64)
+          : "anonymous";
 
       const endpoint = workerEnv.AI_API_ENDPOINT ?? process.env.AI_API_ENDPOINT ?? "";
       const model = workerEnv.AI_MODEL ?? process.env.AI_MODEL ?? "";
@@ -126,6 +200,12 @@ async function handleChat(request: Request) {
           content: String(m?.content || ""),
         }))
         .filter((m: ChatMessage) => m.role === "user" || m.role === "assistant");
+
+      const latestQuestion =
+        [...userMessages]
+          .reverse()
+          .find((m) => m.role === "user")
+          ?.content?.trim() ?? "";
 
       const upstream = await fetch(endpoint, {
         method: "POST",
@@ -163,6 +243,26 @@ async function handleChat(request: Request) {
       }
 
       await writer.write(sseEvent("done", { text: fullText }));
+
+      // Persist visitor question & AI answer into Cloudflare D1 (`chat_logs`)
+      if (latestQuestion && fullText && workerEnv.DB) {
+        try {
+          await ensureChatLogsTable(workerEnv.DB);
+          const db = createDb(workerEnv.DB);
+          await db.insert(chatLogs).values({
+            sessionId,
+            question: latestQuestion,
+            answer: fullText,
+            model,
+            ip,
+            location,
+            userAgent,
+            createdAt: new Date(),
+          });
+        } catch (dbErr) {
+          console.error("Failed to save chat log to D1:", dbErr);
+        }
+      }
     } catch (error) {
       const message = error instanceof Error ? error.message : "未知错误";
       await writer.write(sseEvent("error", { message }));

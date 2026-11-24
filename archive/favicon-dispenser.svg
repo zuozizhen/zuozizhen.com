@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Warm Ceramic Dispenser Body -->
+  <rect
+    x="2.2"
+    y="2.8"
+    width="27.6"
+    height="15.6"
+    rx="5.8"
+    fill="#ECEAE2"
+    stroke="#1E1E1C"
+    stroke-width="1.8"
+  />
+  <!-- Top Specular Highlight -->
+  <path d="M7.5 4.9H24.5" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" />
+  <!-- Braun Signal-Orange Dot -->
+  <circle cx="24" cy="8.4" r="2.2" fill="#F05429" />
+  <!-- Recessed Dark Paper Slit -->
+  <rect x="5.2" y="12.6" width="21.6" height="3.2" rx="1.6" fill="#1E1E1C" />
+  <!-- Playful 3-Tooth Serrated Paper Tongue -->
+  <path
+    d="M7.6 14H24.4V29L21.6 25.8L18.8 29L16 25.8L13.2 29L10.4 25.8L7.6 29V14Z"
+    fill="#FFFFFF"
+    stroke="#1E1E1C"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+  />
+  <!-- Minimal Ink Line on Ticket -->
+  <rect x="11.3" y="18.6" width="9.4" height="2.1" rx="1.05" fill="#1E1E1C" />
+</svg>

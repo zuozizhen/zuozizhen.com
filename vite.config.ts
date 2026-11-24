@@ -34,6 +34,7 @@ export default defineConfig({
   },
   fmt: {
     ignorePatterns: [
+      "archive/**",
       "content/**",
       "dist/**",
       ".output/**",
@@ -56,6 +57,7 @@ export default defineConfig({
       node: true,
     },
     ignorePatterns: [
+      "archive/**",
       "dist/**",
       ".output/**",
       "node_modules/**",

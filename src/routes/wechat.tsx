@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { MinimalPage } from "@/components/minimal/MinimalShell";
 
 export const Route = createFileRoute("/wechat")({
   head: () => ({ meta: [{ title: "微信公众号 | 左子祯" }] }),
@@ -7,14 +8,28 @@ export const Route = createFileRoute("/wechat")({
 
 function WechatPage() {
   return (
-    <section className="max-w-screen-lg mx-auto w-full px-5 py-32">
-      <div className="flex justify-center">
-        <img
-          src="https://imagedelivery.net/8B08sdLvw783CQcaKhUoYw/7ea8e596-ee1f-42cd-2c3e-60748825b500/public"
-          className="mx-auto w-56 border border-neutral-200 rounded-xl"
-          alt="公众号二维码"
-        />
+    <MinimalPage backTo="/" backLabel="左子祯">
+      <div className="animate-minimal-enter">
+        <h1 className="text-[17px] font-medium tracking-[-0.02em] text-[var(--m-fg)]">
+          微信公众号
+        </h1>
+        <p className="mt-2.5 text-[14px] text-[var(--m-fg-3)]">
+          微信扫一扫关注日常更新、项目动态与随笔。
+        </p>
+
+        <div className="mt-10 inline-flex flex-col items-start gap-3">
+          <div className="rounded-[8px] border border-[var(--m-border)] bg-white p-3">
+            <img
+              src="https://imagedelivery.net/8B08sdLvw783CQcaKhUoYw/7ea8e596-ee1f-42cd-2c3e-60748825b500/public"
+              className="h-44 w-44 rounded-[4px] object-contain"
+              alt="左子祯微信公众号二维码"
+            />
+          </div>
+          <span className="font-mono-tech text-[11px] tracking-[0.04em] text-[var(--m-fg-4)]">
+            WECHAT OFFICIAL ACCOUNT
+          </span>
+        </div>
       </div>
-    </section>
+    </MinimalPage>
   );
 }

@@ -11,12 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WechatRouteImport } from './routes/wechat'
 import { Route as UpRouteImport } from './routes/up'
-import { Route as TerminalRouteImport } from './routes/terminal'
 import { Route as ResourceRouteImport } from './routes/resource'
-import { Route as ProjectRouteImport } from './routes/project'
-import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProjectIndexRouteImport } from './routes/project.index'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as ProjectSlugRouteImport } from './routes/project.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
@@ -31,24 +30,9 @@ const UpRoute = UpRouteImport.update({
   path: '/up',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TerminalRoute = TerminalRouteImport.update({
-  id: '/terminal',
-  path: '/terminal',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ResourceRoute = ResourceRouteImport.update({
   id: '/resource',
   path: '/resource',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectRoute = ProjectRouteImport.update({
-  id: '/project',
-  path: '/project',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -61,15 +45,25 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectIndexRoute = ProjectIndexRouteImport.update({
+  id: '/project/',
+  path: '/project/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectSlugRoute = ProjectSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => ProjectRoute,
+  id: '/project/$slug',
+  path: '/project/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => BlogRoute,
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
@@ -80,95 +74,90 @@ const ApiChatRoute = ApiChatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/blog': typeof BlogRouteWithChildren
-  '/project': typeof ProjectRouteWithChildren
   '/resource': typeof ResourceRoute
-  '/terminal': typeof TerminalRoute
   '/up': typeof UpRoute
   '/wechat': typeof WechatRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/project/$slug': typeof ProjectSlugRoute
+  '/blog/': typeof BlogIndexRoute
+  '/project/': typeof ProjectIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/blog': typeof BlogRouteWithChildren
-  '/project': typeof ProjectRouteWithChildren
   '/resource': typeof ResourceRoute
-  '/terminal': typeof TerminalRoute
   '/up': typeof UpRoute
   '/wechat': typeof WechatRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/project/$slug': typeof ProjectSlugRoute
+  '/blog': typeof BlogIndexRoute
+  '/project': typeof ProjectIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/blog': typeof BlogRouteWithChildren
-  '/project': typeof ProjectRouteWithChildren
   '/resource': typeof ResourceRoute
-  '/terminal': typeof TerminalRoute
   '/up': typeof UpRoute
   '/wechat': typeof WechatRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/project/$slug': typeof ProjectSlugRoute
+  '/blog/': typeof BlogIndexRoute
+  '/project/': typeof ProjectIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
-    | '/blog'
-    | '/project'
     | '/resource'
-    | '/terminal'
     | '/up'
     | '/wechat'
     | '/api/chat'
     | '/blog/$slug'
     | '/project/$slug'
+    | '/blog/'
+    | '/project/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
-    | '/blog'
-    | '/project'
     | '/resource'
-    | '/terminal'
     | '/up'
     | '/wechat'
     | '/api/chat'
     | '/blog/$slug'
     | '/project/$slug'
+    | '/blog'
+    | '/project'
   id:
     | '__root__'
     | '/'
     | '/about'
-    | '/blog'
-    | '/project'
     | '/resource'
-    | '/terminal'
     | '/up'
     | '/wechat'
     | '/api/chat'
     | '/blog/$slug'
     | '/project/$slug'
+    | '/blog/'
+    | '/project/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  BlogRoute: typeof BlogRouteWithChildren
-  ProjectRoute: typeof ProjectRouteWithChildren
   ResourceRoute: typeof ResourceRoute
-  TerminalRoute: typeof TerminalRoute
   UpRoute: typeof UpRoute
   WechatRoute: typeof WechatRoute
   ApiChatRoute: typeof ApiChatRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  ProjectSlugRoute: typeof ProjectSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
+  ProjectIndexRoute: typeof ProjectIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -187,32 +176,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UpRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/terminal': {
-      id: '/terminal'
-      path: '/terminal'
-      fullPath: '/terminal'
-      preLoaderRoute: typeof TerminalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/resource': {
       id: '/resource'
       path: '/resource'
       fullPath: '/resource'
       preLoaderRoute: typeof ResourceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/project': {
-      id: '/project'
-      path: '/project'
-      fullPath: '/project'
-      preLoaderRoute: typeof ProjectRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -229,19 +197,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/project/': {
+      id: '/project/'
+      path: '/project'
+      fullPath: '/project/'
+      preLoaderRoute: typeof ProjectIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/project/$slug': {
       id: '/project/$slug'
-      path: '/$slug'
+      path: '/project/$slug'
       fullPath: '/project/$slug'
       preLoaderRoute: typeof ProjectSlugRouteImport
-      parentRoute: typeof ProjectRoute
+      parentRoute: typeof rootRouteImport
     }
     '/blog/$slug': {
       id: '/blog/$slug'
-      path: '/$slug'
+      path: '/blog/$slug'
       fullPath: '/blog/$slug'
       preLoaderRoute: typeof BlogSlugRouteImport
-      parentRoute: typeof BlogRoute
+      parentRoute: typeof rootRouteImport
     }
     '/api/chat': {
       id: '/api/chat'
@@ -253,37 +235,17 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface BlogRouteChildren {
-  BlogSlugRoute: typeof BlogSlugRoute
-}
-
-const BlogRouteChildren: BlogRouteChildren = {
-  BlogSlugRoute: BlogSlugRoute,
-}
-
-const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
-
-interface ProjectRouteChildren {
-  ProjectSlugRoute: typeof ProjectSlugRoute
-}
-
-const ProjectRouteChildren: ProjectRouteChildren = {
-  ProjectSlugRoute: ProjectSlugRoute,
-}
-
-const ProjectRouteWithChildren =
-  ProjectRoute._addFileChildren(ProjectRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  BlogRoute: BlogRouteWithChildren,
-  ProjectRoute: ProjectRouteWithChildren,
   ResourceRoute: ResourceRoute,
-  TerminalRoute: TerminalRoute,
   UpRoute: UpRoute,
   WechatRoute: WechatRoute,
   ApiChatRoute: ApiChatRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  ProjectSlugRoute: ProjectSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
+  ProjectIndexRoute: ProjectIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

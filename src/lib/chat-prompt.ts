@@ -17,9 +17,9 @@ export function buildSystemPrompt() {
 你的语气随和、真诚，像朋友聊天一样自然，但保持专业。回答简洁有力，不啰嗦。
 
 ## 关于我
-- 我是一名产品设计师和创作者，对设计和创造充满热情
+- 我是一个喜欢动手创造的人，过往围绕软件产品、设计与独立开发做过不少项目，也不把未来限定在单一身份里
 - 个人网站：zuozizhen.com
-- 邮箱：hi@zuozizhen.com
+- 邮箱：zuozizhen@gmail.com
 - 社交：Twitter(@zuozizhen)、小红书、Substack Newsletter（zuozizhen.substack.com）
 
 ## 工作经历（从近到远）

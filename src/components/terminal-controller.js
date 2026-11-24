@@ -34,9 +34,21 @@ export default class extends Controller {
       "/home",
     ];
     this.chatMessages = [];
+    this.sessionId = this.getOrCreateSessionId();
 
     this.restoreState();
     if (!this.outputTarget.innerHTML.trim()) this.printWelcome();
+
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get("q");
+    if (initialQuery) {
+      params.delete("q");
+      const cleanSearch = params.toString();
+      const nextUrl = window.location.pathname + (cleanSearch ? `?${cleanSearch}` : "");
+      window.history.replaceState({}, "", nextUrl);
+      this.history.unshift(initialQuery);
+      this.executeInput(initialQuery);
+    }
 
     this.focusInput();
     this.element.addEventListener("click", (e) => {
@@ -105,7 +117,9 @@ export default class extends Controller {
       this.inputTarget.value = "";
       this.historyIndex = -1;
       if (!input) return;
-      this.history.unshift(input);
+      if (!input.toLowerCase().startsWith("/logs")) {
+        this.history.unshift(input);
+      }
       this.executeInput(input);
       this.persistState();
     } else if (e.key === "ArrowUp") {
@@ -150,6 +164,10 @@ export default class extends Controller {
 
     if (command === "/clear") {
       this.clearTerminal();
+      return;
+    }
+    if (command === "/logs") {
+      void this.executeLogsCommand(parts.slice(1).join(" ").trim());
       return;
     }
     if (!command) return;
@@ -212,7 +230,10 @@ export default class extends Controller {
           "Content-Type": "application/json",
           Accept: "text/event-stream",
         },
-        body: JSON.stringify({ messages: this.chatMessages }),
+        body: JSON.stringify({
+          sessionId: this.sessionId,
+          messages: this.chatMessages,
+        }),
       });
 
       if (!response.ok || !response.body) {
@@ -482,18 +503,18 @@ export default class extends Controller {
   getCommandOutput(raw, command, parts) {
     const handlers = {
       "/help": () => ({ html: this.helpText() }),
-      "/whoami": () => ({ html: `我是<span class="highlight">左子祯</span> — 设计师, 创作者。` }),
+      "/whoami": () => ({ html: `我是 <span class="highlight">左子祯</span>。` }),
       "/about": () => ({
-        html: `我是一名产品设计师，乐于创作和分享，对创造充满热情。\n了解 <a href="${this.aboutPathValue}">更多关于我 →</a>`,
+        html: `喜欢动手把想法做成具体的事物，长期记录项目、作品与随笔。\n了解 <a href="${this.aboutPathValue}">更多关于我 →</a>`,
       }),
       "/blog": () => ({ html: parts.includes("--all") ? this.blogAllText() : this.blogText() }),
       "/projects": () => ({ html: this.projectsText() }),
       "/resources": () => ({ html: this.resourcesText() }),
       "/contact": () => ({
-        html: `<span class="section-title">联系我</span>\n\n欢迎联系 → <a href="mailto:hi@zuozizhen.com">hi@zuozizhen.com</a>`,
+        html: `<span class="section-title">联系我</span>\n\n欢迎联系 → <a href="mailto:zuozizhen@gmail.com">zuozizhen@gmail.com</a>`,
       }),
       "/links": () => ({
-        html: `<span class="section-title">社交链接</span>\n\n<span class="tree-branch">├──</span> <a href="https://twitter.com/zuozizhen" target="_blank">Twitter</a>\n<span class="tree-branch">├──</span> <a href="https://www.xiaohongshu.com/user/profile/5c5f7e25000000001000fc79" target="_blank">小红书</a>\n<span class="tree-branch">├──</span> <a href="https://zuozizhen.substack.com" target="_blank">Newsletter</a>\n<span class="tree-branch">└──</span> <a href="mailto:hi@zuozizhen.com">Email</a>`,
+        html: `<span class="section-title">社交链接</span>\n\n<span class="tree-branch">├──</span> <a href="https://twitter.com/zuozizhen" target="_blank">Twitter</a>\n<span class="tree-branch">├──</span> <a href="https://www.xiaohongshu.com/user/profile/5c5f7e25000000001000fc79" target="_blank">小红书</a>\n<span class="tree-branch">├──</span> <a href="https://zuozizhen.substack.com" target="_blank">Newsletter</a>\n<span class="tree-branch">└──</span> <a href="mailto:zuozizhen@gmail.com">Email</a>`,
       }),
       "/home": () => {
         window.location.href = this.homePathValue;
@@ -584,7 +605,7 @@ export default class extends Controller {
 <span class="syn-flag">Shell:</span>     zsh (simulated)
 <span class="syn-flag">Theme:</span>     Dark
 <span class="syn-flag">Terminal:</span>  Stimulus.js
-<span class="syn-flag">Role:</span>      产品设计师 & 创作者
+<span class="syn-flag">Focus:</span>     Projects, Writing & Exploration
 <span class="syn-flag">Uptime:</span>    since 1997
 <span class="syn-flag">Packages:</span>  Rails, Hotwire, Turbo`;
   }
@@ -636,6 +657,74 @@ export default class extends Controller {
     };
   }
 
+  getOrCreateSessionId() {
+    try {
+      const existing = sessionStorage.getItem("terminal.sessionId");
+      if (existing) return existing;
+      const generated =
+        typeof crypto !== "undefined" && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}`;
+      sessionStorage.setItem("terminal.sessionId", generated);
+      return generated;
+    } catch {
+      return `s-${Date.now().toString(36)}`;
+    }
+  }
+
+  async executeLogsCommand(adminKey) {
+    const maskedCmd = adminKey ? "/logs ***" : "/logs";
+    const { block, output } = this.createBlock(maskedCmd, false);
+    output.innerHTML = '<span class="dim">正在读取访客问答记录...</span>';
+    output.style.whiteSpace = "normal";
+    this.scrollToBottom();
+
+    const chatPath = this.chatPathValue || "/api/chat";
+    try {
+      const headers = { Accept: "application/json" };
+      if (adminKey) {
+        headers.Authorization = `Bearer ${adminKey}`;
+      }
+      const res = await fetch(chatPath, { method: "GET", headers });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        block.classList.remove("block-ok");
+        block.classList.add("block-error");
+        output.innerHTML = `<span class="error-text">${this.escapeHtml(data?.error || `读取失败 (${res.status})`)}</span>`;
+        this.scrollToBottom();
+        return;
+      }
+
+      const logs = Array.isArray(data?.logs) ? data.logs : [];
+      if (logs.length === 0) {
+        output.innerHTML = '<span class="dim">暂无访客提问记录。</span>';
+        this.scrollToBottom();
+        return;
+      }
+
+      const itemsHtml = logs
+        .map((row) => {
+          const ts = row.createdAt
+            ? new Date(row.createdAt).toLocaleString("zh-CN", { hour12: false })
+            : "";
+          const loc = row.location ? ` · ${this.escapeHtml(row.location)}` : "";
+          return `<div style="border-bottom:1px dashed #232326;padding:10px 0;">
+            <div style="font-size:11px;color:#71717a;margin-bottom:4px;">#${row.id} · ${this.escapeHtml(ts)}${loc} · <span style="color:#52525b;">${this.escapeHtml(row.model || "")}</span></div>
+            <div style="color:#5eead4;margin-bottom:4px;">Q: ${this.escapeHtml(row.question || "")}</div>
+            <div style="color:#d4d4d8;font-size:13.5px;line-height:1.7;white-space:pre-wrap;">A: ${this.escapeHtml(row.answer || "")}</div>
+          </div>`;
+        })
+        .join("");
+
+      output.innerHTML = `<div class="section-title" style="margin-bottom:6px;">最近访客问答记录（共 ${logs.length} 条）</div>${itemsHtml}`;
+    } catch (err) {
+      block.classList.remove("block-ok");
+      block.classList.add("block-error");
+      output.innerHTML = `<span class="error-text">读取异常: ${this.escapeHtml(err.message)}</span>`;
+    }
+    this.scrollToBottom();
+  }
+
   printWelcome() {
     const block = document.createElement("div");
     block.classList.add("terminal-block", "block-ok");
@@ -652,7 +741,7 @@ export default class extends Controller {
     <div class="crush-stripes"></div>
   </div>
   <div class="crush-cyber-line"></div>
-</div><span class="dim">输入 <span class="syn-command">/help</span> 查看命令，或直接输入内容与 AI 对话。</span></div>`;
+</div><span class="dim">直接输入问题与 AI 分身对话，或输入 <span class="syn-command">/clear</span> 清屏。</span></div>`;
     this.outputTarget.appendChild(block);
   }
 

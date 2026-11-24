@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import matter from "gray-matter";
+import hljs from "highlight.js";
 import { marked } from "marked";
 
 const root = process.cwd();
@@ -9,9 +10,31 @@ const outputDir = path.join(root, "src", "data");
 const detailOutputFile = path.join(outputDir, "content.json");
 const listOutputFile = path.join(outputDir, "content-list.json");
 
+function escapeHtml(value) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+const renderer = new marked.Renderer();
+renderer.code = function ({ text, lang }) {
+  const normalizedLang = (lang || "").trim().split(/\s+/)[0]?.toLowerCase() || "";
+  const validLang = normalizedLang && hljs.getLanguage(normalizedLang) ? normalizedLang : "";
+  const highlighted = validLang
+    ? hljs.highlight(text, { language: validLang }).value
+    : escapeHtml(text);
+  const langAttr = validLang ? ` data-lang="${escapeHtml(validLang)}"` : "";
+  const langClass = validLang ? ` language-${escapeHtml(validLang)}` : "";
+  return `<pre${langAttr}><code class="hljs${langClass}">${highlighted}</code></pre>\n`;
+};
+
 marked.setOptions({
   gfm: true,
   breaks: true,
+  renderer,
 });
 
 function parseDate(value) {

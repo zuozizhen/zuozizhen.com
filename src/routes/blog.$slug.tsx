@@ -1,10 +1,22 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { HairlineArrow, MinimalPage, MinimalProse } from "@/components/minimal/MinimalShell";
 import { getBlogBySlug } from "@/lib/content";
+import { getRecentBlogList } from "@/lib/content-list";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
-    const blog = getBlog(params.slug);
-    return { blog };
+    const blog = getBlogBySlug(params.slug);
+    if (!blog) throw notFound();
+
+    const plainLen = blog.content.replace(/\s+/g, "").length;
+    const readMinutes = Math.max(1, Math.round(plainLen / 420));
+
+    const list = getRecentBlogList();
+    const idx = list.findIndex((b) => b.slug === params.slug);
+    const prevBlog = idx > 0 ? list[idx - 1] : null;
+    const nextBlog = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
+
+    return { blog, readMinutes, prevBlog, nextBlog };
   },
   head: ({ loaderData }) => ({
     meta: [{ title: loaderData ? `${loaderData.blog.title} | 左子祯` : "文章 | 左子祯" }],
@@ -12,35 +24,61 @@ export const Route = createFileRoute("/blog/$slug")({
   component: BlogDetailPage,
 });
 
-function getBlog(slug: string) {
-  const blog = getBlogBySlug(slug);
-  if (!blog) throw notFound();
-  return blog;
-}
-
 function BlogDetailPage() {
-  const { blog } = Route.useLoaderData();
+  const { blog, readMinutes, prevBlog, nextBlog } = Route.useLoaderData();
+
   return (
-    <section className="max-w-screen-lg mx-auto w-full px-5 py-12">
-      <div className="mx-auto max-w-3xl">
-        <div className="sm:mb-20 mb-10">
-          <div className="mt-12">
-            <h1 className="text-4xl font-semibold mb-3 text-neutral-800 leading-snug">
-              {blog.title}
-            </h1>
-            <time className="block text-gray-400 mb-3" dateTime={blog.publishedAt ?? undefined}>
-              {blog.formattedDate}
-            </time>
-            {blog.image ? (
-              <img src={blog.image} className="rounded-xl flex-none w-full" alt={blog.title} />
+    <MinimalPage backTo="/blog" backLabel="文章" maxWidth="max-w-[620px]" showProgress>
+      <article className="animate-minimal-enter">
+        <header className="mb-10">
+          <h1 className="text-[21px] font-medium leading-snug tracking-[-0.02em] text-[var(--m-fg)]">
+            {blog.title}
+          </h1>
+          <p className="font-mono-tech mt-2 text-[12px] text-[var(--m-fg-3)]">
+            {blog.formattedDate} · {readMinutes} min
+          </p>
+        </header>
+
+        <MinimalProse
+          html={blog.renderedContent}
+          coverSrc={blog.image || undefined}
+          coverAlt={blog.title}
+        />
+
+        {(prevBlog || nextBlog) && (
+          <nav className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--m-border)] pt-6 text-[13px] text-[var(--m-fg-3)]">
+            {prevBlog ? (
+              <Link
+                to="/blog/$slug"
+                params={{ slug: prevBlog.slug }}
+                className="group inline-flex max-w-[260px] items-center gap-1.5 transition-colors hover:text-[var(--m-fg)]"
+              >
+                <HairlineArrow
+                  direction="left"
+                  className="shrink-0 transition-transform duration-150 group-hover:-translate-x-0.5"
+                />
+                <span className="truncate">{prevBlog.title}</span>
+              </Link>
+            ) : (
+              <span />
+            )}
+
+            {nextBlog ? (
+              <Link
+                to="/blog/$slug"
+                params={{ slug: nextBlog.slug }}
+                className="group inline-flex max-w-[260px] items-center gap-1.5 transition-colors hover:text-[var(--m-fg)]"
+              >
+                <span className="truncate">{nextBlog.title}</span>
+                <HairlineArrow
+                  direction="right"
+                  className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+                />
+              </Link>
             ) : null}
-          </div>
-          <div
-            className="prose prose-lg mt-6"
-            dangerouslySetInnerHTML={{ __html: blog.renderedContent }}
-          />
-        </div>
-      </div>
-    </section>
+          </nav>
+        )}
+      </article>
+    </MinimalPage>
   );
 }

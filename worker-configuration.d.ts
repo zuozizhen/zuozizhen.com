@@ -4,4 +4,5 @@ interface Env {
   AI_API_ENDPOINT?: string;
   AI_MODEL?: string;
   AI_API_KEY?: string;
+  CHAT_ADMIN_KEY?: string;
 }
