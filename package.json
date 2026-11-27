@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "content:build": "node scripts/build-content.mjs",
+    "sync:x": "node scripts/sync-x.mjs",
     "dev": "vp dev",
     "build": "vp build",
     "start": "vp preview",

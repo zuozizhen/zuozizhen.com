@@ -88,6 +88,7 @@ function readEntries(type) {
       snippet: String(data.snippet || ""),
       image: String(data.image || ""),
       duty: String(data.duty || ""),
+      source: String(data.source || ""),
       draft: Boolean(data.draft),
       publishedAt: publishedAtDate ? publishedAtDate.toISOString() : null,
       formattedDate: publishedAtDate ? formatDateCN(publishedAtDate) : "",

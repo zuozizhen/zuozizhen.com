@@ -5,6 +5,7 @@ export type Blog = {
   title: string;
   snippet: string;
   image: string;
+  source?: string;
   draft: boolean;
   publishedAt: string | null;
   formattedDate: string;

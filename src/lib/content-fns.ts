@@ -24,6 +24,7 @@ export const fetchBlogDetail = createServerFn({ method: "GET" })
         slug: blog.slug,
         title: blog.title,
         image: blog.image,
+        source: blog.source || "",
         formattedDate: blog.formattedDate,
         renderedContent: blog.renderedContent,
       },

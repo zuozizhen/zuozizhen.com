@@ -25,8 +25,24 @@ function BlogDetailPage() {
           <h1 className="text-[21px] font-medium leading-snug tracking-[-0.02em] text-[var(--m-fg)]">
             {blog.title}
           </h1>
-          <p className="font-mono-tech mt-2 text-[12px] text-[var(--m-fg-3)]">
-            {blog.formattedDate} · {readMinutes} min
+          <p className="font-mono-tech mt-2 flex flex-wrap items-center gap-x-2 text-[12px] text-[var(--m-fg-3)]">
+            <span>
+              {blog.formattedDate} · {readMinutes} min
+            </span>
+            {blog.source ? (
+              <>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={blog.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 transition-colors hover:text-[var(--m-fg)]"
+                >
+                  <span>原载于 X</span>
+                  <HairlineArrow direction="up-right" />
+                </a>
+              </>
+            ) : null}
           </p>
         </header>
 

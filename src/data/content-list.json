@@ -1,6 +1,105 @@
 {
-  "contentHash": "64d3ddba8efb94e4243278253dade6e621a7ced3efb00b62ca627d1486b80d02",
+  "contentHash": "b4322bdec8cacf5c2c9382e63a3a8865f2f0284fe7b4067d9308a878bcbcbd4f",
   "blogs": [
+    {
+      "slug": "cloudflare-dynamic-workers",
+      "title": "Cloudflare Dynamic Workers 到底能干什么",
+      "snippet": "Cloudflare 推出了一个新功能：Cloudflare Dynamic Workers，加强了 Agent的开发和运行体验，我让 AI 分析了这篇技术博客，看看我们基于这个功能具体能做什么： 这篇文章介绍了 Cloudflare 的 Dynamic Worker",
+      "image": "/blog/cloudflare-dynamic-workers/cover.jpg",
+      "duty": "",
+      "draft": false,
+      "publishedAt": "2026-03-25T00:00:00.000Z",
+      "formattedDate": "2026年03月25日",
+      "year": 2026
+    },
+    {
+      "slug": "shrimp",
+      "title": "虾",
+      "snippet": "一 我注意到那件事，是在南昌路的一家咖啡馆。 那天下午我约了一个甲方谈项目。叫韩松，做消费品的，二十七八岁，朋友介绍过来的单子，一个小程序，不复杂。",
+      "image": "/blog/shrimp/cover.jpg",
+      "duty": "",
+      "draft": false,
+      "publishedAt": "2026-03-18T00:00:00.000Z",
+      "formattedDate": "2026年03月18日",
+      "year": 2026
+    },
+    {
+      "slug": "personal-website-in-ai-era",
+      "title": "AI 时代的个人网站是什么样子？",
+      "snippet": "你现在的个人网站，本质上是一张贴在互联网上的名片。 别人扫一眼，点头，关掉，忘掉。 Agent 时代的个人网站不是名片。它应该是你放在互联网上的一个活的自己，能对话、能干活、能替你谈生意、能在你睡觉时帮你筛掉",
+      "image": "/blog/personal-website-in-ai-era/cover.jpg",
+      "duty": "",
+      "draft": false,
+      "publishedAt": "2026-03-17T00:00:00.000Z",
+      "formattedDate": "2026年03月17日",
+      "year": 2026
+    },
+    {
+      "slug": "reversed-relationship-with-computers",
+      "title": "我们跟电脑的关系，可能从第一天起就是反的",
+      "snippet": "今天看到 Perplexity 发布了一个新产品的预告，叫 Personal Computer。 目前能了解到的产品形态是这样的：产品跑在一台专用的 Mac mini 上，7×24",
+      "image": "/blog/reversed-relationship-with-computers/cover.jpg",
+      "duty": "",
+      "draft": false,
+      "publishedAt": "2026-03-12T00:00:00.000Z",
+      "formattedDate": "2026年03月12日",
+      "year": 2026
+    },
+    {
+      "slug": "openclaw-usb-399",
+      "title": "把 🦞 OpenClaw 塞进一个U盘卖 399？我让 AI 拆解了其中所有的逻辑",
+      "snippet": "昨天刷小红书，刷到一个帖子，有人把 OpenClaw 装进U盘里卖。 我下午刷到的时候标价99，晚上看了一眼，已经涨到399了。",
+      "image": "/blog/openclaw-usb-399/cover.jpg",
+      "duty": "",
+      "draft": false,
+      "publishedAt": "2026-03-09T00:00:00.000Z",
+      "formattedDate": "2026年03月09日",
+      "year": 2026
+    },
+    {
+      "slug": "domestication",
+      "title": "驯化",
+      "snippet": "一 邱远消失之前做的最后一件事，是给我发了一个文件。 文件名叫\"我.py\"。 我花了很久才打开它，不是忘了，是不敢。 事情的起因，是从老韩那通电话开始的。 二 老韩打给我那天下午，我正在给产品改 Prompt。",
+      "image": "/blog/domestication/cover.jpg",
+      "duty": "",
+      "draft": false,
+      "publishedAt": "2026-03-06T00:00:00.000Z",
+      "formattedDate": "2026年03月06日",
+      "year": 2026
+    },
+    {
+      "slug": "nian",
+      "title": "年",
+      "snippet": "一 事情要从一个 bug 说起。 去年我做了一个陪聊应用，功能很简单，不值一提。因为用户量小，我就给接入的 AI 模型做了极其详细的运行日志。",
+      "image": "/blog/nian/cover.jpg",
+      "duty": "",
+      "draft": false,
+      "publishedAt": "2026-02-17T00:00:00.000Z",
+      "formattedDate": "2026年02月17日",
+      "year": 2026
+    },
+    {
+      "slug": "dont-get-addicted-to-vibe-coding",
+      "title": "不要对 Vibe Coding 上瘾",
+      "snippet": "你说了一句话，几秒后，一个东西就出现了，能看、能跑、能用。 人类花了几十万年，才从 “想到一个东西” 到 “真的把它造出来”。",
+      "image": "/blog/dont-get-addicted-to-vibe-coding/cover.jpg",
+      "duty": "",
+      "draft": false,
+      "publishedAt": "2026-02-13T00:00:00.000Z",
+      "formattedDate": "2026年02月13日",
+      "year": 2026
+    },
+    {
+      "slug": "one-person-company",
+      "title": "现在，开始你的 “一人公司”",
+      "snippet": "我相信，未来大部分的公司，都将是 “一个人 + N 个 AI” 的模式。 这意味着你不再需要很多前置条件，就能开始交付真正的产品，阻碍你行动的不再是资金、团队或资源，而更多是你有没有意愿。",
+      "image": "/blog/one-person-company/cover.jpg",
+      "duty": "",
+      "draft": false,
+      "publishedAt": "2026-02-10T00:00:00.000Z",
+      "formattedDate": "2026年02月10日",
+      "year": 2026
+    },
     {
       "slug": "chatgpt-signup",
       "title": "ChatGPT 国内注册及第三方客户端使用方法",
