@@ -1,11 +1,15 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { MinimalPage, MinimalSlotMeta, MinimalSpringList } from "@/components/minimal/MinimalShell";
 import { getRecentBlogList } from "@/lib/content-list";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/")({
-  head: () => ({
-    meta: [{ title: "文章 | 左子祯" }, { name: "description", content: "左子祯的文章与随笔" }],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "文章 | 左子祯",
+      description: "左子祯关于产品设计、AI 工具、一人公司与个人思考的文章与随笔。",
+      path: "/blog",
+    }),
   component: BlogListPage,
 });
 

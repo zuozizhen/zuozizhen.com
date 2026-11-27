@@ -118,7 +118,6 @@ export default defineConfig({
           if (id.includes("node_modules/@tanstack")) return "tanstack";
           if (id.includes("src/data/content-list.json")) return "content-list";
           if (id.includes("src/data/content.json")) return "content-detail";
-          if (id.includes("terminal-controller")) return "terminal-controller";
         },
       },
     },

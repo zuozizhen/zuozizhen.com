@@ -1,14 +1,15 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { MinimalPage, MinimalSlotMeta, MinimalSpringList } from "@/components/minimal/MinimalShell";
 import { getRecentProjectList } from "@/lib/content-list";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/project/")({
-  head: () => ({
-    meta: [
-      { title: "项目 | 左子祯" },
-      { name: "description", content: "左子祯参与构建的过往项目" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "项目 | 左子祯",
+      description: "左子祯参与构建的过往产品设计与品牌项目作品集。",
+      path: "/project",
+    }),
   component: ProjectListPage,
 });
 

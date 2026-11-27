@@ -1,6 +1,7 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { HairlineArrow, MinimalPage, MinimalProse } from "@/components/minimal/MinimalShell";
 import { fetchBlogDetail } from "@/lib/content-fns";
+import { buildArticleJsonLd, buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/$slug")({
   staleTime: 5 * 60 * 1000,
@@ -9,9 +10,29 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!data) throw notFound();
     return data;
   },
-  head: ({ loaderData }) => ({
-    meta: [{ title: loaderData ? `${loaderData.blog.title} | 左子祯` : "文章 | 左子祯" }],
-  }),
+  head: ({ loaderData }) => {
+    if (!loaderData) {
+      return buildPageHead({ title: "文章 | 左子祯", path: "/blog" });
+    }
+    const { blog } = loaderData;
+    const description = blog.snippet || blog.title;
+    const path = `/blog/${blog.slug}`;
+    return buildPageHead({
+      title: `${blog.title} | 左子祯`,
+      description,
+      path,
+      image: blog.image || undefined,
+      type: "article",
+      publishedAt: blog.publishedAt,
+      jsonLd: buildArticleJsonLd({
+        title: blog.title,
+        description,
+        path,
+        image: blog.image || undefined,
+        publishedAt: blog.publishedAt,
+      }),
+    });
+  },
   component: BlogDetailPage,
 });
 

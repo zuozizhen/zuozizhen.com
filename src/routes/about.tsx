@@ -1,11 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CAREER_TIMELINE } from "@/components/dispenser/data";
 import { MinimalPage } from "@/components/minimal/MinimalShell";
+import { CAREER_TIMELINE } from "@/lib/career";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [{ title: "关于 | 左子祯" }, { name: "description", content: "关于左子祯" }],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "关于 | 左子祯",
+      description:
+        "关于左子祯：曾在锤子科技、字节跳动工作，曾任 MasterGo 产品设计负责人与 Creatie 设计中心负责人。",
+      path: "/about",
+    }),
   component: AboutPage,
 });
 

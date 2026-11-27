@@ -8,17 +8,5 @@
   ],
   "assets": {
     "directory": "./dist/client"
-  },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "zuozizhen",
-      "database_id": "f8bd85c5-6337-4191-8999-8ea2824d0087",
-      "migrations_dir": "drizzle/migrations"
-    }
-  ],
-  "vars": {
-    "AI_API_ENDPOINT": "",
-    "AI_MODEL": ""
   }
 }

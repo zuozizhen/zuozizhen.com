@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>左子祯</title>
+    <link>https://zuozizhen.com</link>
+    <description>做工具，写东西，让生活与思考更有秩序。</description>
+    <language>zh-CN</language>
+    <atom:link href="https://zuozizhen.com/rss.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 25 Mar 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Cloudflare Dynamic Workers 到底能干什么</title>
+      <link>https://zuozizhen.com/blog/cloudflare-dynamic-workers</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/cloudflare-dynamic-workers</guid>
+      <pubDate>Wed, 25 Mar 2026 00:00:00 GMT</pubDate>
+      <description>Cloudflare 推出了一个新功能：Cloudflare Dynamic Workers，加强了 Agent的开发和运行体验，我让 AI 分析了这篇技术博客，看看我们基于这个功能具体能做什么： 这篇文章介绍了 Cloudflare 的 Dynamic Worker</description>
+    </item>
+    <item>
+      <title>虾</title>
+      <link>https://zuozizhen.com/blog/shrimp</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/shrimp</guid>
+      <pubDate>Wed, 18 Mar 2026 00:00:00 GMT</pubDate>
+      <description>一 我注意到那件事，是在南昌路的一家咖啡馆。 那天下午我约了一个甲方谈项目。叫韩松，做消费品的，二十七八岁，朋友介绍过来的单子，一个小程序，不复杂。</description>
+    </item>
+    <item>
+      <title>AI 时代的个人网站是什么样子？</title>
+      <link>https://zuozizhen.com/blog/personal-website-in-ai-era</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/personal-website-in-ai-era</guid>
+      <pubDate>Tue, 17 Mar 2026 00:00:00 GMT</pubDate>
+      <description>你现在的个人网站，本质上是一张贴在互联网上的名片。 别人扫一眼，点头，关掉，忘掉。 Agent 时代的个人网站不是名片。它应该是你放在互联网上的一个活的自己，能对话、能干活、能替你谈生意、能在你睡觉时帮你筛掉</description>
+    </item>
+    <item>
+      <title>我们跟电脑的关系，可能从第一天起就是反的</title>
+      <link>https://zuozizhen.com/blog/reversed-relationship-with-computers</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/reversed-relationship-with-computers</guid>
+      <pubDate>Thu, 12 Mar 2026 00:00:00 GMT</pubDate>
+      <description>今天看到 Perplexity 发布了一个新产品的预告，叫 Personal Computer。 目前能了解到的产品形态是这样的：产品跑在一台专用的 Mac mini 上，7×24</description>
+    </item>
+    <item>
+      <title>把 🦞 OpenClaw 塞进一个U盘卖 399？我让 AI 拆解了其中所有的逻辑</title>
+      <link>https://zuozizhen.com/blog/openclaw-usb-399</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/openclaw-usb-399</guid>
+      <pubDate>Mon, 09 Mar 2026 00:00:00 GMT</pubDate>
+      <description>昨天刷小红书，刷到一个帖子，有人把 OpenClaw 装进U盘里卖。 我下午刷到的时候标价99，晚上看了一眼，已经涨到399了。</description>
+    </item>
+    <item>
+      <title>驯化</title>
+      <link>https://zuozizhen.com/blog/domestication</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/domestication</guid>
+      <pubDate>Fri, 06 Mar 2026 00:00:00 GMT</pubDate>
+      <description>一 邱远消失之前做的最后一件事，是给我发了一个文件。 文件名叫&quot;我.py&quot;。 我花了很久才打开它，不是忘了，是不敢。 事情的起因，是从老韩那通电话开始的。 二 老韩打给我那天下午，我正在给产品改 Prompt。</description>
+    </item>
+    <item>
+      <title>年</title>
+      <link>https://zuozizhen.com/blog/nian</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/nian</guid>
+      <pubDate>Tue, 17 Feb 2026 00:00:00 GMT</pubDate>
+      <description>一 事情要从一个 bug 说起。 去年我做了一个陪聊应用，功能很简单，不值一提。因为用户量小，我就给接入的 AI 模型做了极其详细的运行日志。</description>
+    </item>
+    <item>
+      <title>不要对 Vibe Coding 上瘾</title>
+      <link>https://zuozizhen.com/blog/dont-get-addicted-to-vibe-coding</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/dont-get-addicted-to-vibe-coding</guid>
+      <pubDate>Fri, 13 Feb 2026 00:00:00 GMT</pubDate>
+      <description>你说了一句话，几秒后，一个东西就出现了，能看、能跑、能用。 人类花了几十万年，才从 “想到一个东西” 到 “真的把它造出来”。</description>
+    </item>
+    <item>
+      <title>现在，开始你的 “一人公司”</title>
+      <link>https://zuozizhen.com/blog/one-person-company</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/one-person-company</guid>
+      <pubDate>Tue, 10 Feb 2026 00:00:00 GMT</pubDate>
+      <description>我相信，未来大部分的公司，都将是 “一个人 + N 个 AI” 的模式。 这意味着你不再需要很多前置条件，就能开始交付真正的产品，阻碍你行动的不再是资金、团队或资源，而更多是你有没有意愿。</description>
+    </item>
+    <item>
+      <title>ChatGPT 国内注册及第三方客户端使用方法</title>
+      <link>https://zuozizhen.com/blog/chatgpt-signup</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/chatgpt-signup</guid>
+      <pubDate>Thu, 23 Mar 2023 00:00:00 GMT</pubDate>
+      <description>我自己 ChatGPT 注册的方式和使用的第三方客户端</description>
+    </item>
+    <item>
+      <title>被 Notion 收购的 Cron 有哪些值得学习的设计细节</title>
+      <link>https://zuozizhen.com/blog/cron-design</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/cron-design</guid>
+      <pubDate>Wed, 15 Jun 2022 00:00:00 GMT</pubDate>
+      <description>关于 Cron 的设计细节分享</description>
+    </item>
+    <item>
+      <title>在 MasterGo 中设计原则的实际应用</title>
+      <link>https://zuozizhen.com/blog/mastergo-principle-case</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/mastergo-principle-case</guid>
+      <pubDate>Sat, 19 Jun 2021 00:00:00 GMT</pubDate>
+      <description>设计原则应用的一些案例</description>
+    </item>
+    <item>
+      <title>如何提升 CSS 的编写效率</title>
+      <link>https://zuozizhen.com/blog/css-standard</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/css-standard</guid>
+      <pubDate>Thu, 06 May 2021 00:00:00 GMT</pubDate>
+      <description>关于 Cron 的设计细节分享</description>
+    </item>
+    <item>
+      <title>写给设计师的个人网站搭建指南（二）：代码学习大纲</title>
+      <link>https://zuozizhen.com/blog/website-for-designer-2</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/website-for-designer-2</guid>
+      <pubDate>Sun, 18 Apr 2021 00:00:00 GMT</pubDate>
+      <description>对于设计师我推荐的代码学习大纲</description>
+    </item>
+    <item>
+      <title>写给设计师的个人网站搭建指南（一）：从域名到网站</title>
+      <link>https://zuozizhen.com/blog/website-for-designer-1</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/website-for-designer-1</guid>
+      <pubDate>Sun, 11 Apr 2021 00:00:00 GMT</pubDate>
+      <description>用最浅显易懂的方式教大家选择适合的方式从头搭建一个属于自己的网站</description>
+    </item>
+    <item>
+      <title>MasterGo 的产品设计原则</title>
+      <link>https://zuozizhen.com/blog/master-principle</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/master-principle</guid>
+      <pubDate>Thu, 10 Dec 2020 00:00:00 GMT</pubDate>
+      <description>遵循原则，能帮助我们给用户提供越来越好的用户体验</description>
+    </item>
+    <item>
+      <title>为什么未来设计师一定需要多元化思维（最毕设分享文字整理版）</title>
+      <link>https://zuozizhen.com/blog/zuibishe</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/zuibishe</guid>
+      <pubDate>Tue, 08 Sep 2020 00:00:00 GMT</pubDate>
+      <description>受最毕设邀请，举办的线上分享文字整理版</description>
+    </item>
+    <item>
+      <title>Figma 与设计系统（自如线下分享）</title>
+      <link>https://zuozizhen.com/blog/meetup-ziru</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/meetup-ziru</guid>
+      <pubDate>Mon, 23 Sep 2019 00:00:00 GMT</pubDate>
+      <description>受自如邀请，线下分享关于 Figma 和设计系统</description>
+    </item>
+    <item>
+      <title>FigmaChina.com ：不止是中文用户手册</title>
+      <link>https://zuozizhen.com/blog/figmachina</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/figmachina</guid>
+      <pubDate>Sat, 15 Jun 2019 00:00:00 GMT</pubDate>
+      <description>FigmaChina 正式上线</description>
+    </item>
+    <item>
+      <title>深入了解 Figma — 下一代设计神器（字节跳动内部分享文字版）</title>
+      <link>https://zuozizhen.com/blog/figma-bytedance</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/figma-bytedance</guid>
+      <pubDate>Fri, 14 Jun 2019 00:00:00 GMT</pubDate>
+      <description>受邀在字节跳动内部为今日头条 UED 所做的线下分享</description>
+    </item>
+    <item>
+      <title>《画》第一章 初到敦煌</title>
+      <link>https://zuozizhen.com/blog/draw-1</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/draw-1</guid>
+      <pubDate>Thu, 02 May 2019 00:00:00 GMT</pubDate>
+      <description>这是一个去深入了解设计行业未来发展方向的好机会</description>
+    </item>
+    <item>
+      <title>冷门佳片推荐（二）：韩国篇</title>
+      <link>https://zuozizhen.com/blog/share-movie-korea</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/share-movie-korea</guid>
+      <pubDate>Tue, 26 Feb 2019 00:00:00 GMT</pubDate>
+      <description>这个系列会按类型推荐我看过的小众佳片</description>
+    </item>
+    <item>
+      <title>冷门佳片推荐（一）：烧脑科幻篇</title>
+      <link>https://zuozizhen.com/blog/share-movie-science</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/share-movie-science</guid>
+      <pubDate>Thu, 10 Jan 2019 00:00:00 GMT</pubDate>
+      <description>这个系列会按类型推荐我看过的小众佳片</description>
+    </item>
+    <item>
+      <title>《黑镜：潘达斯奈基》：一次关于自由意志的探讨</title>
+      <link>https://zuozizhen.com/blog/black-mirro-bandersnatch</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/black-mirro-bandersnatch</guid>
+      <pubDate>Sun, 30 Dec 2018 00:00:00 GMT</pubDate>
+      <description>为保证观影体验，全篇无剧透，请放心阅读</description>
+    </item>
+    <item>
+      <title>《平面国》：未知是无法想象的</title>
+      <link>https://zuozizhen.com/blog/flatland</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/flatland</guid>
+      <pubDate>Wed, 26 Dec 2018 00:00:00 GMT</pubDate>
+      <description>如果有人在你面前描述出四维物体的样子，你能够在脑海中想象出它吗？</description>
+    </item>
+    <item>
+      <title>2019 UI 和 UX 设计趋势 [译]</title>
+      <link>https://zuozizhen.com/blog/design-trend-2019</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/design-trend-2019</guid>
+      <pubDate>Thu, 20 Dec 2018 00:00:00 GMT</pubDate>
+      <description>这是一个去深入了解设计行业未来发展方向的好机会</description>
+    </item>
+    <item>
+      <title>为什么我们需要多元化思维</title>
+      <link>https://zuozizhen.com/blog/think-plus</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/think-plus</guid>
+      <pubDate>Fri, 01 Dec 2017 00:00:00 GMT</pubDate>
+      <description>我们正处在多维世界当中</description>
+    </item>
+    <item>
+      <title>Medium 为什么又换了 Logo</title>
+      <link>https://zuozizhen.com/blog/medium-new-logo</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/medium-new-logo</guid>
+      <pubDate>Thu, 24 Aug 2017 00:00:00 GMT</pubDate>
+      <description>2015 Medium 创造的 Logo 无疑是成功的，那为什么 Medium 将近 2 年后选择换掉它呢？</description>
+    </item>
+    <item>
+      <title>创意十足的个人网站推荐</title>
+      <link>https://zuozizhen.com/blog/personal-website</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/personal-website</guid>
+      <pubDate>Wed, 05 Jul 2017 00:00:00 GMT</pubDate>
+      <description>一些设计、排版以及创意非常棒的个人网站,为正在制作自己个人网站的你提供灵感</description>
+    </item>
+    <item>
+      <title>让耳朵放个假 - 「落网」</title>
+      <link>https://zuozizhen.com/blog/luowang</link>
+      <guid isPermaLink="true">https://zuozizhen.com/blog/luowang</guid>
+      <pubDate>Sun, 02 Jul 2017 00:00:00 GMT</pubDate>
+      <description>落网上的歌不是普通的流行音乐，而是将小众的独立音乐做成了一个个期刊，每一个都是独具特色</description>
+    </item>
+  </channel>
+</rss>

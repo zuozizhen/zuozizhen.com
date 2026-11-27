@@ -1,6 +1,7 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { HairlineArrow, MinimalPage, MinimalProse } from "@/components/minimal/MinimalShell";
 import { fetchProjectDetail } from "@/lib/content-fns";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/project/$slug")({
   staleTime: 5 * 60 * 1000,
@@ -9,9 +10,19 @@ export const Route = createFileRoute("/project/$slug")({
     if (!data) throw notFound();
     return data;
   },
-  head: ({ loaderData }) => ({
-    meta: [{ title: loaderData ? `${loaderData.project.title} | 左子祯` : "项目 | 左子祯" }],
-  }),
+  head: ({ loaderData }) => {
+    if (!loaderData) {
+      return buildPageHead({ title: "项目 | 左子祯", path: "/project" });
+    }
+    const { project } = loaderData;
+    return buildPageHead({
+      title: `${project.title} | 左子祯`,
+      description: project.snippet || `${project.title} — 左子祯项目作品`,
+      path: `/project/${project.slug}`,
+      image: project.image || undefined,
+      publishedAt: project.publishedAt,
+    });
+  },
   component: ProjectDetailPage,
 });
 

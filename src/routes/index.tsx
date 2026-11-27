@@ -9,17 +9,16 @@ import {
 } from "@/components/minimal/MinimalShell";
 import { getRecentBlogList, getRecentProjectList } from "@/lib/content-list";
 import { resources } from "@/lib/resources";
+import { buildHomeJsonLd, buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "左子祯 — 个人生活与 AI 实验室" },
-      {
-        name: "description",
-        content: "左子祯的个人生活与 AI 实验室：让生活与思考更有秩序。",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "左子祯",
+      description: "左子祯的个人网站：做工具，写东西，让生活与思考更有秩序。",
+      path: "/",
+      jsonLd: buildHomeJsonLd(),
+    }),
   component: HomePage,
 });
 

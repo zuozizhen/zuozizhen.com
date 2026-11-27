@@ -23,8 +23,10 @@ export const fetchBlogDetail = createServerFn({ method: "GET" })
       blog: {
         slug: blog.slug,
         title: blog.title,
+        snippet: blog.snippet,
         image: blog.image,
         source: blog.source || "",
+        publishedAt: blog.publishedAt,
         formattedDate: blog.formattedDate,
         renderedContent: blog.renderedContent,
       },
@@ -52,6 +54,9 @@ export const fetchProjectDetail = createServerFn({ method: "GET" })
       project: {
         slug: project.slug,
         title: project.title,
+        snippet: project.snippet,
+        image: project.image,
+        publishedAt: project.publishedAt,
         year: project.year,
         duty: project.duty,
         renderedContent: project.renderedContent,

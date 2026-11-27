@@ -19,6 +19,7 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://imagedelivery.net", crossOrigin: "anonymous" },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg?v=3" },
       { rel: "apple-touch-icon", href: "/icon.png" },
+      { rel: "alternate", type: "application/rss+xml", title: "左子祯 RSS", href: "/rss.xml" },
     ],
     scripts: [
       {

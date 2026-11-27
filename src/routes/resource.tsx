@@ -1,14 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HairlineArrow, MinimalPage } from "@/components/minimal/MinimalShell";
 import { resources } from "@/lib/resources";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/resource")({
-  head: () => ({
-    meta: [
-      { title: "极简模版合集 | 左子祯" },
-      { name: "description", content: "左子祯整理的求职简历与个人年终总结模版合集" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "极简模版合集 | 左子祯",
+      description: "左子祯整理的极简求职简历与个人年终总结模版合集，支持 Figma 与 Notion。",
+      path: "/resource",
+      image: resources[0]?.image,
+    }),
   component: ResourcePage,
 });
 

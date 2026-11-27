@@ -1,8 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MinimalPage } from "@/components/minimal/MinimalShell";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/wechat")({
-  head: () => ({ meta: [{ title: "微信公众号 | 左子祯" }] }),
+  head: () =>
+    buildPageHead({
+      title: "微信公众号 | 左子祯",
+      description: "微信扫一扫关注左子祯微信公众号，获取日常更新、项目动态与随笔。",
+      path: "/wechat",
+    }),
   component: WechatPage,
 });
 
