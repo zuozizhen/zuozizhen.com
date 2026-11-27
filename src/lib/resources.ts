@@ -24,7 +24,7 @@ export const resources: Resource[] = [
     className: "cv",
   },
   {
-    href: "https://arlogrey.lemonsqueezy.com/checkout/buy/0c70f01e-b150-4175-b286-ed21ee5a57b6",
+    href: "https://www.notion.com/zh-cn/templates/zuozizhen-minimalist-resume",
     badgeText: "免费",
     platform: "NOTION",
     title: "Notion 极简简历模版",
@@ -35,7 +35,7 @@ export const resources: Resource[] = [
     className: "cv-notion",
   },
   {
-    href: "https://arlogrey.lemonsqueezy.com/checkout/buy/a8c1d2ff-7a1c-41e8-a6b7-3b38c3ec60ad",
+    href: "https://www.figma.com/community/file/1168586494975384707/minimal-resume-template",
     badgeText: "免费",
     platform: "FIGMA",
     title: "Figma 极简简历模版",
