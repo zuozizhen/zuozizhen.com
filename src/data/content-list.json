@@ -1,5 +1,5 @@
 {
-  "contentHash": "c95f4d653f816cb2223b89a53d47008c11df9c3d1cd681d3cc36f2cfd76433b9",
+  "contentHash": "64d3ddba8efb94e4243278253dade6e621a7ced3efb00b62ca627d1486b80d02",
   "blogs": [
     {
       "slug": "chatgpt-signup",
@@ -263,8 +263,8 @@
       "image": "/creatie-logo.jpg",
       "duty": "设计中心负责人",
       "draft": false,
-      "publishedAt": "2024-03-01T00:00:00.000Z",
-      "formattedDate": "2024年03月01日",
+      "publishedAt": "2024-02-29T00:00:00.000Z",
+      "formattedDate": "2024年02月29日",
       "year": 2024
     },
     {
@@ -347,7 +347,7 @@
     {
       "slug": "smartisan-web",
       "title": "Smartisan Web Sketch Library",
-      "snippet": "为 Smartisan 搭建的基于 Figma 的大型设计系统",
+      "snippet": "为 Smartisan 搭建的基于 Sketch 的大型设计组件库",
       "image": "/smartisan-web.jpg",
       "duty": "UI 设计师",
       "draft": false,

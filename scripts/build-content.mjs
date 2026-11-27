@@ -19,23 +19,37 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
-const renderer = new marked.Renderer();
-renderer.code = function ({ text, lang }) {
-  const normalizedLang = (lang || "").trim().split(/\s+/)[0]?.toLowerCase() || "";
-  const validLang = normalizedLang && hljs.getLanguage(normalizedLang) ? normalizedLang : "";
-  const highlighted = validLang
-    ? hljs.highlight(text, { language: validLang }).value
-    : escapeHtml(text);
-  const langAttr = validLang ? ` data-lang="${escapeHtml(validLang)}"` : "";
-  const langClass = validLang ? ` language-${escapeHtml(validLang)}` : "";
-  return `<pre${langAttr}><code class="hljs${langClass}">${highlighted}</code></pre>\n`;
-};
+function renderMarkdown(markdown) {
+  let imageIndex = 0;
+  const renderer = new marked.Renderer();
 
-marked.setOptions({
-  gfm: true,
-  breaks: true,
-  renderer,
-});
+  renderer.code = function ({ text, lang }) {
+    const normalizedLang = (lang || "").trim().split(/\s+/)[0]?.toLowerCase() || "";
+    const validLang = normalizedLang && hljs.getLanguage(normalizedLang) ? normalizedLang : "";
+    const highlighted = validLang
+      ? hljs.highlight(text, { language: validLang }).value
+      : escapeHtml(text);
+    const langAttr = validLang ? ` data-lang="${escapeHtml(validLang)}"` : "";
+    const langClass = validLang ? ` language-${escapeHtml(validLang)}` : "";
+    return `<pre${langAttr}><code class="hljs${langClass}">${highlighted}</code></pre>\n`;
+  };
+
+  renderer.image = function ({ href, title, text }) {
+    const idx = imageIndex++;
+    const safeHref = escapeHtml(href || "");
+    const safeAlt = escapeHtml(text || "");
+    const titleAttr = title ? ` title="${escapeHtml(title)}"` : "";
+    const loadingAttr = idx < 2 ? ' loading="eager"' : ' loading="lazy"';
+    const priorityAttr = idx === 0 ? ' fetchpriority="high"' : "";
+    return `<img src="${safeHref}" alt="${safeAlt}"${titleAttr}${loadingAttr}${priorityAttr} decoding="async" />`;
+  };
+
+  return marked.parse(markdown, {
+    gfm: true,
+    breaks: true,
+    renderer,
+  });
+}
 
 function parseDate(value) {
   if (!value) return null;
@@ -65,6 +79,8 @@ function readEntries(type) {
     const { data, content } = matter(raw);
 
     const publishedAtDate = parseDate(data.published_at);
+    const plainLen = content.replace(/\s+/g, "").length;
+    const readMinutes = Math.max(1, Math.round(plainLen / 420));
 
     return {
       slug,
@@ -76,8 +92,9 @@ function readEntries(type) {
       publishedAt: publishedAtDate ? publishedAtDate.toISOString() : null,
       formattedDate: publishedAtDate ? formatDateCN(publishedAtDate) : "",
       year: publishedAtDate ? publishedAtDate.getUTCFullYear() : null,
+      readMinutes,
       content,
-      renderedContent: marked.parse(content),
+      renderedContent: renderMarkdown(content),
     };
   });
 }

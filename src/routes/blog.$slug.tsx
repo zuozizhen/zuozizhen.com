@@ -1,22 +1,13 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { HairlineArrow, MinimalPage, MinimalProse } from "@/components/minimal/MinimalShell";
-import { getBlogBySlug } from "@/lib/content";
-import { getRecentBlogList } from "@/lib/content-list";
+import { fetchBlogDetail } from "@/lib/content-fns";
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params }) => {
-    const blog = getBlogBySlug(params.slug);
-    if (!blog) throw notFound();
-
-    const plainLen = blog.content.replace(/\s+/g, "").length;
-    const readMinutes = Math.max(1, Math.round(plainLen / 420));
-
-    const list = getRecentBlogList();
-    const idx = list.findIndex((b) => b.slug === params.slug);
-    const prevBlog = idx > 0 ? list[idx - 1] : null;
-    const nextBlog = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
-
-    return { blog, readMinutes, prevBlog, nextBlog };
+  staleTime: 5 * 60 * 1000,
+  loader: async ({ params }) => {
+    const data = await fetchBlogDetail({ data: params.slug });
+    if (!data) throw notFound();
+    return data;
   },
   head: ({ loaderData }) => ({
     meta: [{ title: loaderData ? `${loaderData.blog.title} | 左子祯` : "文章 | 左子祯" }],
@@ -28,7 +19,7 @@ function BlogDetailPage() {
   const { blog, readMinutes, prevBlog, nextBlog } = Route.useLoaderData();
 
   return (
-    <MinimalPage backTo="/blog" backLabel="文章" maxWidth="max-w-[620px]" showProgress>
+    <MinimalPage backTo="/blog" backLabel="文章" showProgress>
       <article className="animate-minimal-enter">
         <header className="mb-10">
           <h1 className="text-[21px] font-medium leading-snug tracking-[-0.02em] text-[var(--m-fg)]">

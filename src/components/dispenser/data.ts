@@ -138,13 +138,13 @@ export const CAREER_TIMELINE = [
   {
     period: "2024",
     org: "Creatie",
-    role: "核心团队",
+    role: "设计中心负责人",
     detail: "参与 AI 原生产品工具的品牌构建与产品体验打磨",
   },
   {
     period: "2019 — 2023",
     org: "MasterGo · 莫高",
-    role: "一号员工",
+    role: "产品设计负责人",
     detail: "从零到一参与在线协同产品的早期规划、体系建设与品牌升级",
   },
   {

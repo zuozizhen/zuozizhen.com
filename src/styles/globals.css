@@ -3,44 +3,6 @@
 @plugin "@tailwindcss/typography";
 
 @font-face {
-  font-family: "HarmonyOS";
-  src: url("/fonts/HarmonyOS_Sans_SC_Black.woff2") format("woff2");
-  font-weight: 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "HarmonyOS";
-  src: url("/fonts/HarmonyOS_Sans_SC_Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "HarmonyOS";
-  src: url("/fonts/HarmonyOS_Sans_SC_Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "HarmonyOS";
-  src: url("/fonts/HarmonyOS_Sans_SC_Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Mona Sans";
-  src:
-    url("/fonts/Mona-Sans.woff2") format("woff2 supports variations"),
-    url("/fonts/Mona-Sans.woff2") format("woff2-variations");
-  font-weight: 200 900;
-  font-stretch: 75% 125%;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Inter";
   src:
     url("/fonts/inter-var-latin.woff2") format("woff2 supports variations"),
@@ -48,157 +10,40 @@
   font-display: swap;
   font-weight: 100 900;
   font-stretch: 100% 100%;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "GeistMono";
+  src: url("/fonts/GeistMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
 html {
   font-family:
-    Inter, "HarmonyOS", "Helvetica Neue", "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Noto Sans SC",
+    "Microsoft YaHei",
     sans-serif;
   scrollbar-gutter: stable;
+  background-color: #faf9f7;
+}
+
+html[data-minimal-theme="dark"] {
+  background-color: #111110;
 }
 
 body {
-  background: #f3f2ee;
+  background-color: inherit;
   min-height: 100vh;
-}
-
-.qr {
-  background: url(https://imagedelivery.net/8B08sdLvw783CQcaKhUoYw/5a37b821-cd16-4fdc-b85b-d6763a7e9500/public);
-  background-size: 105%;
-  background-position: center;
-  background-repeat: no-repeat;
-  position: relative;
-  overflow: hidden;
-}
-
-.card-resource {
-  aspect-ratio: 322 / 362;
-  transition: all 0.2s ease-out;
-}
-
-.card-resource.cv {
-  background: url(https://imagedelivery.net/8B08sdLvw783CQcaKhUoYw/1bd8c797-f7ef-40ea-5bb5-c78f9e2c6600/public)
-    no-repeat 100% / cover;
-}
-
-.card-resource.cv-figma-free {
-  background: url(https://imagedelivery.net/8B08sdLvw783CQcaKhUoYw/acca6db3-5fe6-4b3e-81bf-172cbc202d00/public)
-    no-repeat 100% / cover;
-}
-
-.card-resource.cv-notion {
-  background: url(https://imagedelivery.net/8B08sdLvw783CQcaKhUoYw/c4fc8e3e-d325-4878-55fb-8fac8b29d400/public)
-    no-repeat 100% / cover;
-}
-
-.card-resource.year-end-notion {
-  background: url(https://imagedelivery.net/8B08sdLvw783CQcaKhUoYw/69d59800-9888-40fb-633b-48d7504d5600/public)
-    no-repeat 100% / cover;
-}
-
-.card-indie {
-  aspect-ratio: 160 / 112;
-  transition: all 0.2s ease-out;
-}
-
-.card-indie.figmachina {
-  background: url(https://imagedelivery.net/8B08sdLvw783CQcaKhUoYw/82d806a8-96b5-4425-4067-7a10e8946900/public)
-    no-repeat 100% / cover;
-}
-
-.card-indie.notionchina {
-  background: url(https://imagedelivery.net/8B08sdLvw783CQcaKhUoYw/6bf9fca9-3968-41d6-7eb3-9ed121bc3200/public)
-    no-repeat 100% / cover;
-}
-
-.card-indie.elife {
-  background: url(https://imagedelivery.net/8B08sdLvw783CQcaKhUoYw/71184dba-26a3-46fa-5309-8bedbb851700/public)
-    no-repeat 100% / cover;
-}
-
-.prose img {
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 0.5rem;
-  margin: 0 auto;
-}
-
-.prose a {
-  color: #262626;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.prose a:hover {
-  opacity: 0.7;
-}
-
-.project-img-wrap img {
-  border-radius: 0;
-  border: none;
-}
-
-.loader {
-  width: 20px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(farthest-side, #fff 94%, #0000) top/3px 3px no-repeat,
-    conic-gradient(#0000 30%, #fff);
-  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 3px), #000 0);
-  animation: spin 1s infinite linear;
-}
-
-@keyframes spin {
-  100% {
-    transform: rotate(1turn);
-  }
-}
-
-.disabled {
-  pointer-events: none;
-}
-
-.error-message {
-  font-size: 14px;
-  color: #d45145;
-  margin-bottom: 12px;
-  margin-top: 6px;
-}
-
-.subscription-form {
-  display: flex;
-  gap: 12px;
-}
-
-.subscription-form .button_fail {
-  display: flex;
-  align-items: center;
-  height: 48px;
-  justify-content: center;
-  cursor: pointer;
-  user-select: none;
-}
-
-.subscription-form .button-icon {
-  margin-left: 6px;
-}
-
-.subscription-form input {
-  border: 1px solid #e7e7e7;
-  border-radius: 8px;
-  padding-left: 14px;
-  height: 48px;
-  width: 100%;
-  font-weight: 500;
-}
-
-.subscription-form input::placeholder {
-  color: #828282;
-}
-
-.subscription-form input:focus {
-  border: 1px solid #7e7e7e;
-  outline: none;
 }
 
 .antialiased {
@@ -206,232 +51,9 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ── Dispenser & Archival Slip Typography + Material Primitives ── */
 .font-mono-tech {
   font-family: "GeistMono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-variant-numeric: tabular-nums;
-}
-
-.skeuo-chassis {
-  background: linear-gradient(180deg, #faf9f6 0%, #efeee9 100%);
-  box-shadow:
-    inset 0 1.5px 0.5px #ffffff,
-    inset 0 -1px 1.5px rgba(0, 0, 0, 0.055),
-    0 0 0 1px rgba(0, 0, 0, 0.075),
-    0 4px 8px rgba(0, 0, 0, 0.04),
-    0 20px 44px -8px rgba(0, 0, 0, 0.085),
-    0 44px 88px -20px rgba(0, 0, 0, 0.07);
-}
-
-.skeuo-well {
-  background: linear-gradient(180deg, #e3e2dc 0%, #eae9e4 100%);
-  box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.13),
-    inset 0 0 0 1px rgba(0, 0, 0, 0.065),
-    0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-.skeuo-key {
-  background: linear-gradient(180deg, #ffffff 0%, #f1f0eb 100%);
-  box-shadow:
-    inset 0 1px 0.5px #ffffff,
-    0 0 0 1px rgba(0, 0, 0, 0.085),
-    0 2.5px 4px rgba(0, 0, 0, 0.075),
-    0 1px 1.5px rgba(0, 0, 0, 0.085);
-  transition:
-    transform 55ms cubic-bezier(0.2, 0, 0, 1),
-    box-shadow 55ms cubic-bezier(0.2, 0, 0, 1),
-    color 90ms ease;
-}
-
-.skeuo-key:hover:not(.skeuo-key-pressed) {
-  background: linear-gradient(180deg, #ffffff 0%, #f5f4f0 100%);
-}
-
-.skeuo-key:active,
-.skeuo-key-pressed {
-  transform: translate3d(0, 1.5px, 0);
-  background: linear-gradient(180deg, #efeee9 0%, #f6f5f1 100%);
-  box-shadow:
-    inset 0 1.5px 2.5px rgba(0, 0, 0, 0.1),
-    0 0 0 1px rgba(0, 0, 0, 0.095),
-    0 0.5px 1px rgba(0, 0, 0, 0.05);
-}
-
-.skeuo-debossed {
-  color: #8f8d86;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.92);
-}
-
-@keyframes paper-emerge {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, -34px, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-/* IMPORTANT: Do NOT use `forwards` or `both` here; `backwards` releases `transform` after 240ms
-   so interactive retract/jog transitions on child elements never fight animation fill-mode. */
-.animate-paper-emerge {
-  animation: paper-emerge 240ms cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
-}
-
-/* ── Cotton Archival Slip & Die-Cut Perforation System (120fps Hardware-Composited) ── */
-.paper-cotton-surface {
-  background-color: #faf9f5;
-}
-
-/* Calibrated 2-layer physical elevation shadow:
-   In CSS, `box-shadow` blur = 2 × `drop-shadow` stdDeviation, so `4px / 20px` matches `2px / 10px` seamlessly. */
-.paper-band-shadow {
-  box-shadow:
-    0 2px 4px 0 rgba(20, 20, 18, 0.125),
-    0 8px 20px 0 rgba(20, 20, 18, 0.075);
-}
-
-.paper-cutout-shadow {
-  filter: drop-shadow(0 2px 2px rgba(20, 20, 18, 0.125))
-    drop-shadow(0 8px 10px rgba(20, 20, 18, 0.075));
-}
-
-/* True semicircular die-cut notches on left & right edges (51% overlap = zero center seam).
-   Applied to an extended (-top-10 -bottom-10) layer inside a clipped 22px band so `drop-shadow`
-   participates inside both semicircular holes and joins adjacent SlipBands with zero seam. */
-.perforation-notched-fill {
-  background:
-    radial-gradient(circle 6.5px at 0.5px 50%, transparent 6.1px, #faf9f5 6.6px) left / 51% 100%
-      no-repeat,
-    radial-gradient(circle 6.5px at calc(100% - 0.5px) 50%, transparent 6.1px, #faf9f5 6.6px)
-      right / 51% 100% no-repeat;
-}
-
-/* Warm cotton-paper editorial typography */
-.slip-prose {
-  color: #353430;
-  font-size: 15.25px;
-  line-height: 1.92;
-  overflow-wrap: break-word;
-}
-
-.slip-prose > :first-child {
-  margin-top: 0 !important;
-}
-
-.slip-prose > :last-child {
-  margin-bottom: 0 !important;
-}
-
-.slip-prose h1,
-.slip-prose h2,
-.slip-prose h3,
-.slip-prose h4 {
-  color: #181816;
-  font-weight: 500;
-  letter-spacing: -0.018em;
-}
-
-.slip-prose h2 {
-  font-size: 18px;
-  margin-top: 2.2em;
-  margin-bottom: 0.65em;
-}
-
-.slip-prose h3 {
-  font-size: 16px;
-  margin-top: 1.8em;
-  margin-bottom: 0.55em;
-}
-
-.slip-prose h6 {
-  text-align: center;
-  font-size: 12px;
-  font-weight: 400;
-  color: #8a8880;
-  margin-top: -0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.slip-prose h2 + p > em:only-child {
-  display: block;
-  font-style: normal;
-  font-size: 12px;
-  color: #8f8d84;
-  margin-top: -0.65em;
-  margin-bottom: 0.9em;
-}
-
-.slip-prose p {
-  margin-top: 1em;
-  margin-bottom: 1em;
-}
-
-.slip-prose hr {
-  border: none;
-  border-top: 1px dashed rgba(28, 28, 26, 0.14);
-  margin: 2rem 0;
-}
-
-.slip-prose img {
-  border-radius: 8px;
-  background: #ffffff;
-  padding: 5px;
-  border: none;
-  box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.05),
-    0 0 0 1px rgba(0, 0, 0, 0.065);
-  margin: 1.35rem auto;
-}
-
-.slip-prose--project img {
-  padding: 4px;
-  margin: 0.95rem auto;
-}
-
-.slip-prose iframe {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
-  border-radius: 8px;
-  border: none;
-  background: #18181a;
-  box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.08),
-    0 0 0 1px rgba(0, 0, 0, 0.08);
-  margin: 1.35rem 0;
-}
-
-.slip-prose :not(pre) > code {
-  background: rgba(28, 28, 26, 0.06);
-  color: #1e1e1c;
-  padding: 0.15em 0.42em;
-  border-radius: 5px;
-  font-size: 0.88em;
-  font-weight: 450;
-}
-
-.slip-prose :not(pre) > code::before,
-.slip-prose :not(pre) > code::after {
-  content: none;
-}
-
-.slip-prose pre {
-  background: #1d1d1f;
-  color: #ecebe6;
-  border-radius: 10px;
-  padding: 1rem 1.15rem;
-  overflow-x: auto;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
-}
-
-.slip-prose blockquote {
-  border-left: 2px solid rgba(28, 28, 26, 0.22);
-  color: #66645c;
-  font-style: normal;
-  padding-left: 1rem;
 }
 
 /* ── Minimal (Editorial) Theme Primitives ── */
@@ -477,7 +99,13 @@ body {
   background-color: var(--m-bg);
   color: var(--m-fg);
   font-family:
-    Inter, "HarmonyOS", "Helvetica Neue", "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Noto Sans SC",
+    "Microsoft YaHei",
     sans-serif;
   transition:
     background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -563,6 +191,15 @@ body {
   margin-bottom: 1.5rem;
 }
 
+.minimal-prose h2 + p > em:only-child {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--m-fg-3);
+  margin-top: -0.55rem;
+  margin-bottom: 1rem;
+}
+
 .minimal-prose p {
   margin-top: 1em;
   margin-bottom: 1em;
@@ -594,10 +231,34 @@ body {
 }
 
 .minimal-prose img {
+  display: block;
+  width: 100%;
   border-radius: 6px;
   border: 1px solid var(--m-border);
   background: var(--m-surface);
-  margin: 1.5rem auto;
+  margin: 1rem auto;
+  cursor: zoom-in;
+  transition:
+    border-color 180ms ease,
+    opacity 180ms ease;
+}
+
+.minimal-prose img:hover {
+  border-color: var(--m-fg-4);
+}
+
+.minimal-prose img + br {
+  display: none;
+}
+
+.minimal-prose img + br + em {
+  display: block;
+  text-align: center;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--m-fg-3);
+  margin-top: -0.45rem;
+  margin-bottom: 1.2rem;
 }
 
 /* Hairline underline micro-interaction for quiet footer links */
@@ -701,15 +362,14 @@ body {
   overflow-x: auto;
 }
 
-.minimal-prose pre code.hljs,
-.slip-prose pre code.hljs {
+.minimal-prose pre code.hljs {
   background: transparent;
   padding: 0;
   color: inherit;
   font-family: "GeistMono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* Editorial syntax highlighting (adapts to light/dark minimal themes & dark slip pre) */
+/* Editorial syntax highlighting */
 .minimal-prose .hljs-comment,
 .minimal-prose .hljs-quote {
   color: var(--m-hl-comment);
@@ -767,49 +427,8 @@ body {
   color: var(--m-hl-punctuation);
 }
 
-/* Dark syntax palette for original Dispenser (.slip-prose pre) */
-.slip-prose .hljs-comment,
-.slip-prose .hljs-quote {
-  color: #7c7a72;
-  font-style: italic;
-}
-
-.slip-prose .hljs-keyword,
-.slip-prose .hljs-selector-tag,
-.slip-prose .hljs-type {
-  color: #df806a;
-}
-
-.slip-prose .hljs-string,
-.slip-prose .hljs-regexp,
-.slip-prose .hljs-addition {
-  color: #8eb897;
-}
-
-.slip-prose .hljs-number,
-.slip-prose .hljs-literal,
-.slip-prose .hljs-variable {
-  color: #d4a66a;
-}
-
-.slip-prose .hljs-title,
-.slip-prose .hljs-section,
-.slip-prose .hljs-built_in,
-.slip-prose .hljs-name,
-.slip-prose .hljs-tag {
-  color: #8ab4cf;
-}
-
-.slip-prose .hljs-attr,
-.slip-prose .hljs-attribute,
-.slip-prose .hljs-selector-class,
-.slip-prose .hljs-selector-id,
-.slip-prose .hljs-property {
-  color: #b89fd1;
-}
-
 .minimal-prose blockquote {
-  border-left: 1.5px solid var(--m-fg-4);
+  border-left: 1.5px solid var(--m-border);
   color: var(--m-fg-3);
   font-style: normal;
   padding-left: 1rem;

@@ -2,7 +2,9 @@ import { HeadContent, Link, Outlet, Scripts, createRootRoute } from "@tanstack/r
 import { useEffect } from "react";
 import { MinimalPage } from "@/components/minimal/MinimalShell";
 import styles from "@/styles/globals.css?url";
-import terminalStyles from "@/styles/terminal.css?url";
+
+const THEME_INIT_SCRIPT =
+  '(function(){try{var t=localStorage.getItem("zuozizhen-minimal-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.minimalTheme=t;}}catch(e){}})();';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -13,11 +15,15 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "stylesheet", href: styles },
-      { rel: "stylesheet", href: terminalStyles },
+      { rel: "preconnect", href: "https://image.zuozizhen.com", crossOrigin: "anonymous" },
+      { rel: "preconnect", href: "https://imagedelivery.net", crossOrigin: "anonymous" },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg?v=3" },
       { rel: "apple-touch-icon", href: "/icon.png" },
     ],
     scripts: [
+      {
+        children: THEME_INIT_SCRIPT,
+      },
       {
         src: "https://www.googletagmanager.com/gtag/js?id=G-SVF5XKEMWE",
         async: true,
@@ -25,10 +31,6 @@ export const Route = createRootRoute({
       {
         children:
           "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-SVF5XKEMWE');",
-      },
-      {
-        src: "https://app.lemonsqueezy.com/js/lemon.js",
-        async: true,
       },
     ],
   }),
@@ -86,9 +88,25 @@ function RootDocument() {
   );
 }
 
+/** Defer analytics initialization until browser idle so it never competes with first paint / hydration */
 function OpenPanelClient() {
   useEffect(() => {
-    void import("@/openpanel");
+    const load = () => {
+      void import("@/openpanel");
+    };
+
+    const ric = globalThis.requestIdleCallback as
+      | ((cb: () => void, opts?: { timeout: number }) => number)
+      | undefined;
+    const cic = globalThis.cancelIdleCallback as ((id: number) => void) | undefined;
+
+    if (typeof ric === "function" && typeof cic === "function") {
+      const id = ric(load, { timeout: 2500 });
+      return () => cic(id);
+    }
+
+    const timer = globalThis.setTimeout(load, 1500);
+    return () => globalThis.clearTimeout(timer);
   }, []);
 
   return null;
@@ -96,7 +114,7 @@ function OpenPanelClient() {
 
 function Document({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

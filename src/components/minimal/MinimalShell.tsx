@@ -15,16 +15,28 @@ export const MINIMAL_SOCIALS = [
 ] as const;
 
 const EMAIL_ADDRESS = "zuozizhen@gmail.com";
+const WECHAT_QR_SRC = "/qrcode.jpg";
 const THEME_STORAGE_KEY = "zuozizhen-minimal-theme";
+/** Locked cover/home card width (centered pages) */
+export const MINIMAL_HOME_MAX_WIDTH = "max-w-[460px]";
+/** Locked reading width shared by all inner pages (Articles, Projects, About, WeChat, LifeOS, Templates) */
+export const MINIMAL_PAGE_MAX_WIDTH = "max-w-[600px]";
 
 function useMinimalTheme() {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    if (typeof document !== "undefined") {
+      const preset = document.documentElement.dataset.minimalTheme;
+      if (preset === "dark" || preset === "light") return preset;
+    }
+    return "light";
+  });
 
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
       if (saved === "dark" || saved === "light") {
         setTheme(saved);
+        document.documentElement.dataset.minimalTheme = saved;
       }
     } catch {
       // ignore storage errors
@@ -34,6 +46,7 @@ function useMinimalTheme() {
   const toggle = useCallback(() => {
     setTheme((prev) => {
       const next = prev === "light" ? "dark" : "light";
+      document.documentElement.dataset.minimalTheme = next;
       try {
         window.localStorage.setItem(THEME_STORAGE_KEY, next);
       } catch {
@@ -364,8 +377,8 @@ export function MinimalReadingProgress() {
   );
 }
 
-/** Inline copy-to-clipboard email button with zero-toast in-place confirmation */
-function CopyEmailButton() {
+/** Inline copy-to-clipboard email button with confirmation toast showing the copied address */
+export function CopyEmailButton({ label = "邮件" }: { label?: string }) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
 
@@ -375,26 +388,147 @@ function CopyEmailButton() {
     };
   }, []);
 
+  const showCopiedNotice = () => {
+    setCopied(true);
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setCopied(false), 2200);
+  };
+
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL_ADDRESS);
-      setCopied(true);
-      if (timerRef.current) window.clearTimeout(timerRef.current);
-      timerRef.current = window.setTimeout(() => setCopied(false), 1600);
+      showCopiedNotice();
+      return;
     } catch {
-      window.location.href = `mailto:${EMAIL_ADDRESS}`;
+      // Fall back to execCommand when Clipboard API is unavailable
     }
+
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = EMAIL_ADDRESS;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(textarea);
+      if (ok) {
+        showCopiedNotice();
+        return;
+      }
+    } catch {
+      // ignore fallback errors
+    }
+
+    window.location.href = `mailto:${EMAIL_ADDRESS}`;
   };
 
   return (
-    <button
-      type="button"
-      onClick={() => void handleCopy()}
-      title={`复制邮箱 ${EMAIL_ADDRESS}`}
-      className="minimal-link-underline cursor-pointer transition-colors duration-200 hover:text-[var(--m-fg)]"
-    >
-      {copied ? <span className="text-[var(--m-fg)]">已复制</span> : "邮件"}
-    </button>
+    <>
+      <button
+        type="button"
+        onClick={() => void handleCopy()}
+        title={`复制邮箱 ${EMAIL_ADDRESS}`}
+        className="minimal-link-underline cursor-pointer transition-colors duration-200 hover:text-[var(--m-fg)]"
+      >
+        {copied ? <span className="text-[var(--m-fg)]">已复制</span> : label}
+      </button>
+
+      {copied ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2"
+        >
+          <div className="animate-minimal-enter flex items-center gap-2 rounded-full border border-[var(--m-border)] bg-[var(--m-surface)] px-3.5 py-2 text-[12px] leading-none whitespace-nowrap text-[var(--m-fg)] shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+            <svg
+              viewBox="0 0 12 12"
+              className="h-[11px] w-[11px] shrink-0 text-[var(--m-fg)]"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M2.2 6.3L4.8 8.8L9.8 3.4" />
+            </svg>
+            <span>已复制</span>
+            <span className="font-mono-tech text-[var(--m-fg-2)]">{EMAIL_ADDRESS}</span>
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+/** Quiet footer trigger that opens an anchored WeChat Official Account QR popover */
+export function WechatQrButton({ label = "公众号" }: { label?: string }) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (!containerRef.current?.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown, true);
+    };
+  }, [open]);
+
+  return (
+    <span ref={containerRef} className="relative inline-flex items-center">
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        title="查看微信公众号二维码"
+        className={`minimal-link-underline cursor-pointer transition-colors duration-200 hover:text-[var(--m-fg)] ${
+          open ? "text-[var(--m-fg)]" : ""
+        }`}
+      >
+        {label}
+      </button>
+
+      {open ? (
+        <div
+          role="dialog"
+          aria-label="微信公众号二维码"
+          className="absolute right-0 bottom-full z-40 mb-3 sm:right-auto sm:left-1/2 sm:-translate-x-1/2"
+        >
+          <div className="animate-minimal-enter w-[184px] rounded-[10px] border border-[var(--m-border)] bg-[var(--m-bg)] p-3 text-center shadow-[0_12px_32px_rgba(0,0,0,0.12)]">
+            <div className="inline-block rounded-[6px] border border-[var(--m-border)] bg-white p-1.5">
+              <img
+                src={WECHAT_QR_SRC}
+                alt="左子祯微信公众号二维码"
+                className="h-36 w-36 rounded-[3px] object-contain"
+              />
+            </div>
+            <p className="mt-2 text-[11px] leading-[1.4] text-[var(--m-fg-3)]">
+              微信扫一扫关注公众号
+            </p>
+          </div>
+        </div>
+      ) : null}
+    </span>
   );
 }
 
@@ -443,14 +577,12 @@ export function MinimalPage({
   centered = false,
   backTo,
   backLabel = "左子祯",
-  maxWidth = "max-w-[560px]",
   showProgress = false,
 }: {
   children: ReactNode;
   centered?: boolean;
   backTo?: string;
   backLabel?: string;
-  maxWidth?: string;
   showProgress?: boolean;
 }) {
   const { theme, toggle } = useMinimalTheme();
@@ -471,7 +603,7 @@ export function MinimalPage({
       if (e.key === "d" || e.key === "D") {
         e.preventDefault();
         toggle();
-      } else if (e.key === "Escape" && !centered) {
+      } else if (e.key === "Escape" && !centered && document.body.dataset.lightboxOpen !== "true") {
         e.preventDefault();
         void navigate({ to: backTo ?? "/" });
       }
@@ -484,15 +616,15 @@ export function MinimalPage({
     return (
       <div
         data-minimal-theme={theme}
-        className="minimal-root flex min-h-screen flex-col items-center justify-center px-6 pt-12 pb-24 sm:pb-28 selection:bg-[var(--m-fg)] selection:text-[var(--m-bg)]"
+        className="minimal-root flex min-h-screen flex-col items-center justify-center pt-12 pb-24 sm:pb-28 selection:bg-[var(--m-fg)] selection:text-[var(--m-bg)]"
       >
         <MinimalBackdrop />
 
-        <div className="relative z-10 w-full max-w-[392px]">
+        <div className={`relative z-10 w-full px-6 ${MINIMAL_HOME_MAX_WIDTH}`}>
           <main>{children}</main>
 
           <footer className="mt-14 flex items-center justify-between gap-4 border-t border-[var(--m-border)] pt-6 text-[12px] leading-none text-[var(--m-fg-3)]">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
               {MINIMAL_SOCIALS.map((item) => (
                 <a
                   key={item.label}
@@ -505,6 +637,7 @@ export function MinimalPage({
                 </a>
               ))}
               <CopyEmailButton />
+              <WechatQrButton />
             </div>
 
             <ThemeEclipse theme={theme} onToggle={toggle} />
@@ -523,7 +656,7 @@ export function MinimalPage({
       {showProgress ? <MinimalReadingProgress /> : null}
 
       <div
-        className={`relative z-10 mx-auto flex min-h-screen w-full flex-col px-6 pt-14 pb-24 sm:pt-20 ${maxWidth}`}
+        className={`relative z-10 mx-auto flex min-h-screen w-full flex-col px-6 pt-14 pb-24 sm:pt-20 ${MINIMAL_PAGE_MAX_WIDTH}`}
       >
         <header className="mb-16 flex items-center justify-between text-[13px] leading-none">
           <Link
@@ -549,6 +682,7 @@ export function MinimalPage({
 /**
  * Minimal prose renderer:
  * - Hovering any code block fades in a quiet "复制" button
+ * - Clicking any cover or inline image opens a quiet full-viewport lightbox with ←/→ & Esc navigation
  */
 export function MinimalProse({
   html,
@@ -562,8 +696,84 @@ export function MinimalProse({
   coverAspectClass?: string;
 }) {
   const proseRef = useRef<HTMLDivElement>(null);
+  const lightboxScrollRef = useRef<HTMLDivElement>(null);
+  const [lightbox, setLightbox] = useState<{
+    items: Array<{ src: string; alt: string }>;
+    index: number;
+  } | null>(null);
+  const [fitMode, setFitMode] = useState<"width" | "actual">("width");
 
-  // Inject quiet hover-only copy buttons into all <pre> blocks
+  const openLightbox = useCallback(
+    (targetSrc: string) => {
+      const items: Array<{ src: string; alt: string }> = [];
+      if (coverSrc) {
+        items.push({ src: coverSrc, alt: coverAlt || "" });
+      }
+      const root = proseRef.current;
+      if (root) {
+        const imgs = Array.from(root.querySelectorAll<HTMLImageElement>("img"));
+        for (const img of imgs) {
+          const src = img.getAttribute("src") || img.src;
+          if (!src) continue;
+          items.push({ src, alt: img.alt || "" });
+        }
+      }
+      if (items.length === 0) return;
+      const idx = items.findIndex((item) => item.src === targetSrc);
+      setFitMode("width");
+      setLightbox({ items, index: idx >= 0 ? idx : 0 });
+    },
+    [coverSrc, coverAlt],
+  );
+
+  const activeLightboxIndex = lightbox?.index ?? -1;
+
+  // Reset scroll position when switching lightbox images
+  useEffect(() => {
+    if (activeLightboxIndex < 0) return;
+    lightboxScrollRef.current?.scrollTo({ top: 0, left: 0 });
+  }, [activeLightboxIndex, fitMode]);
+
+  // Sync lightbox open state & keyboard navigation (Esc / ArrowLeft / ArrowRight)
+  useEffect(() => {
+    if (!lightbox) {
+      delete document.body.dataset.lightboxOpen;
+      return;
+    }
+
+    document.body.dataset.lightboxOpen = "true";
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        setLightbox(null);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setLightbox((prev) =>
+          prev
+            ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length }
+            : null,
+        );
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setLightbox((prev) =>
+          prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null,
+        );
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => {
+      delete document.body.dataset.lightboxOpen;
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown, true);
+    };
+  }, [lightbox]);
+
+  // Inject quiet hover-only copy buttons into all <pre> blocks & wire click-to-zoom on prose images
   useEffect(() => {
     const root = proseRef.current;
     if (!root) return;
@@ -604,17 +814,37 @@ export function MinimalProse({
       });
     }
 
+    const onProseClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target || target.tagName !== "IMG") return;
+      const img = target as HTMLImageElement;
+      const src = img.getAttribute("src") || img.src;
+      if (!src) return;
+      openLightbox(src);
+    };
+
+    root.addEventListener("click", onProseClick);
+    cleanups.push(() => root.removeEventListener("click", onProseClick));
+
     return () => {
       for (const fn of cleanups) fn();
     };
-  }, [html]);
+  }, [html, openLightbox]);
+
+  const currentItem = lightbox ? lightbox.items[lightbox.index] : null;
+  const hasMultiple = lightbox ? lightbox.items.length > 1 : false;
 
   return (
     <>
       {coverSrc ? (
-        <div className="mb-10 overflow-hidden rounded-[6px] border border-[var(--m-border)] bg-[var(--m-surface)]">
+        <button
+          type="button"
+          onClick={() => openLightbox(coverSrc)}
+          className="mb-10 block w-full cursor-zoom-in overflow-hidden rounded-[6px] border border-[var(--m-border)] bg-[var(--m-surface)] text-left"
+          aria-label="点击查看大图"
+        >
           <img src={coverSrc} alt={coverAlt || ""} className={coverAspectClass} />
-        </div>
+        </button>
       ) : null}
 
       <div
@@ -622,6 +852,120 @@ export function MinimalProse({
         className="prose max-w-none minimal-prose"
         dangerouslySetInnerHTML={{ __html: html }}
       />
+
+      {lightbox && currentItem ? (
+        <div
+          ref={lightboxScrollRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="查看大图"
+          onClick={() => setLightbox(null)}
+          className="fixed inset-0 z-50 overflow-auto bg-[#0c0c0b]/92 backdrop-blur-sm"
+        >
+          {/* Top Bar: Counter + Actual/Fit Toggle + Close */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="fixed top-4 right-5 left-5 z-20 flex items-center justify-between text-[#f0eee8] pointer-events-none"
+          >
+            <span className="font-mono-tech pointer-events-auto rounded-full border border-white/12 bg-black/55 px-3 py-1 text-[12px] tracking-[0.04em] text-[#f0eee8]/80 backdrop-blur-md">
+              {String(lightbox.index + 1).padStart(2, "0")} /{" "}
+              {String(lightbox.items.length).padStart(2, "0")}
+            </span>
+
+            <div className="pointer-events-auto flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setFitMode((m) => (m === "width" ? "actual" : "width"))}
+                className="font-mono-tech cursor-pointer rounded-full border border-white/15 bg-black/55 px-3 py-1 text-[11px] text-[#f0eee8]/85 backdrop-blur-md transition-colors hover:bg-white/15 hover:text-white"
+              >
+                {fitMode === "width" ? "原图 1:1" : "铺满宽度"}
+              </button>
+              <a
+                href={currentItem.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono-tech rounded-full border border-white/15 bg-black/55 px-3 py-1 text-[11px] text-[#f0eee8]/85 backdrop-blur-md transition-colors hover:bg-white/15 hover:text-white"
+              >
+                新窗口 ↗
+              </a>
+              <button
+                type="button"
+                onClick={() => setLightbox(null)}
+                aria-label="关闭大图"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/55 text-[15px] text-[#f0eee8]/85 backdrop-blur-md transition-colors hover:bg-white/15 hover:text-white"
+              >
+                ×
+              </button>
+            </div>
+          </div>
+
+          {/* Prev / Next Controls */}
+          {hasMultiple ? (
+            <>
+              <button
+                type="button"
+                aria-label="上一张"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightbox((prev) =>
+                    prev
+                      ? {
+                          ...prev,
+                          index: (prev.index - 1 + prev.items.length) % prev.items.length,
+                        }
+                      : null,
+                  );
+                }}
+                className="fixed top-1/2 left-3 z-20 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/55 text-[#f0eee8]/85 backdrop-blur-md transition-colors hover:bg-black/80 hover:text-white sm:left-5"
+              >
+                <HairlineArrow direction="left" className="h-3.5 w-3.5" />
+              </button>
+
+              <button
+                type="button"
+                aria-label="下一张"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightbox((prev) =>
+                    prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null,
+                  );
+                }}
+                className="fixed top-1/2 right-3 z-20 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/55 text-[#f0eee8]/85 backdrop-blur-md transition-colors hover:bg-black/80 hover:text-white sm:right-5"
+              >
+                <HairlineArrow direction="right" className="h-3.5 w-3.5" />
+              </button>
+            </>
+          ) : null}
+
+          {/* Scrollable Edge-to-Edge Width Stage */}
+          <div className="flex min-h-full min-w-full py-14">
+            <figure
+              onClick={(e) => e.stopPropagation()}
+              className={
+                fitMode === "width"
+                  ? "m-auto flex w-full flex-col items-center"
+                  : "m-auto flex flex-col items-center px-4"
+              }
+            >
+              <img
+                src={currentItem.src}
+                alt={currentItem.alt}
+                onClick={() => setFitMode((m) => (m === "width" ? "actual" : "width"))}
+                className={
+                  fitMode === "width"
+                    ? "block h-auto w-full cursor-zoom-in shadow-2xl"
+                    : "block h-auto w-auto max-w-none cursor-zoom-out shadow-2xl"
+                }
+              />
+              {currentItem.alt ? (
+                <figcaption className="mt-3 px-4 text-center text-[12px] text-[#f0eee8]/70">
+                  {currentItem.alt}
+                </figcaption>
+              ) : null}
+            </figure>
+          </div>
+        </div>
+      ) : null}
     </>
   );
 }

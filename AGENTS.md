@@ -14,3 +14,9 @@ Docs are local at `node_modules/vite-plus/docs` or online at https://viteplus.de
 - [ ] If setup, runtime, or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
 
 <!--VITE PLUS END-->
+
+## Site Layout Invariant
+
+- Pages rendered via `MinimalPage` (`src/components/minimal/MinimalShell.tsx`) use two locked container widths (both with `px-6`) and MUST NOT accept per-page width overrides:
+  - Cover/centered pages (Home, 404/Error): `MINIMAL_HOME_MAX_WIDTH` (`max-w-[460px]`)
+  - All inner pages (Articles, Projects, About, WeChat, LifeOS, Templates): `MINIMAL_PAGE_MAX_WIDTH` (`max-w-[600px]`)

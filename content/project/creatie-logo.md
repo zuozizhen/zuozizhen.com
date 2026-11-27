@@ -4,7 +4,7 @@ title: "Creatie 品牌 VI"
 snippet: ""
 duty: "设计中心负责人"
 image: "/creatie-logo.jpg"
-published_at: "2024-02-30"
+published_at: "2024-02-29"
 ---
 ![](https://image.zuozizhen.com/Creatie-brand_page-0001.jpg)
 ![](https://image.zuozizhen.com/Creatie-brand_page-0002.jpg)
@@ -27,5 +27,3 @@ published_at: "2024-02-30"
 ![](https://image.zuozizhen.com/Creatie-brand_page-0019.jpg)
 ![](https://image.zuozizhen.com/Creatie-brand_page-0020.jpg)
 ![](https://image.zuozizhen.com/Creatie-brand_page-0021.jpg)
-![](https://image.zuozizhen.com/Creatie-brand_page-0022.jpg)
-![](https://image.zuozizhen.com/Creatie-brand_page-0023.jpg)
