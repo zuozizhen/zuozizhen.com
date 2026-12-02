@@ -1,4 +1,4 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
   CopyEmailButton,
   HairlineArrow,
@@ -179,13 +179,6 @@ function EnglishProfilePage() {
               </a>
             ))}
           </div>
-
-          <Link
-            to="/terms"
-            className="minimal-link-underline text-[12px] text-[var(--m-fg-4)] transition-colors duration-200 hover:text-[var(--m-fg)]"
-          >
-            Terms of Service
-          </Link>
         </footer>
       </div>
     </MinimalPage>

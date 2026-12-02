@@ -1,4 +1,4 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { HairlineArrow, MinimalPage } from "@/components/minimal/MinimalShell";
 import { resources } from "@/lib/resources";
 import { buildPageHead } from "@/lib/seo";
@@ -87,19 +87,6 @@ function ResourcePage() {
           </a>
         ))}
       </div>
-
-      <footer
-        className="animate-minimal-enter mt-14 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[var(--m-border)] pt-6 text-[11.5px] leading-none text-[var(--m-fg-4)]"
-        style={{ animationDelay: "80ms" }}
-      >
-        <span className="font-mono-tech tracking-[0.02em]">Zizhen Studio</span>
-        <Link
-          to="/terms"
-          className="minimal-link-underline transition-colors duration-200 hover:text-[var(--m-fg)]"
-        >
-          Terms of Service
-        </Link>
-      </footer>
     </MinimalPage>
   );
 }
