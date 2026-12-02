@@ -623,44 +623,40 @@ export function MinimalPage({
         <div className={`relative z-10 w-full px-6 ${MINIMAL_HOME_MAX_WIDTH}`}>
           <main>{children}</main>
 
-          <footer className="mt-14 border-t border-[var(--m-border)] pt-6 text-[12px] leading-none text-[var(--m-fg-3)]">
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
-                {MINIMAL_SOCIALS.map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="minimal-link-underline transition-colors duration-200 hover:text-[var(--m-fg)]"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-                <CopyEmailButton />
-                <WechatQrButton />
-              </div>
-
-              <div className="flex shrink-0 items-center gap-3">
-                <Link
-                  to="/en"
-                  title="English profile"
-                  className="font-mono-tech text-[11px] tracking-[0.04em] text-[var(--m-fg-4)] transition-colors duration-200 hover:text-[var(--m-fg)]"
+          <footer className="mt-14 flex items-center justify-between gap-4 border-t border-[var(--m-border)] pt-6 text-[12px] leading-none text-[var(--m-fg-3)]">
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
+              {MINIMAL_SOCIALS.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="minimal-link-underline transition-colors duration-200 hover:text-[var(--m-fg)]"
                 >
-                  EN
-                </Link>
-                <ThemeEclipse theme={theme} onToggle={toggle} />
-              </div>
+                  {item.label}
+                </a>
+              ))}
+              <CopyEmailButton />
+              <WechatQrButton />
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[11px] text-[var(--m-fg-4)]">
-              <span className="font-mono-tech tracking-[0.02em]">© Zizhen Studio</span>
+            <div className="flex shrink-0 items-center gap-3">
               <Link
                 to="/terms"
-                className="minimal-link-underline transition-colors duration-200 hover:text-[var(--m-fg)]"
+                title="Terms of Service"
+                aria-label="Terms of Service"
+                className="font-mono-tech text-[11px] tracking-[0.04em] text-[var(--m-fg-4)] transition-colors duration-200 hover:text-[var(--m-fg)]"
               >
-                Terms of Service
+                TERMS
               </Link>
+              <Link
+                to="/en"
+                title="English profile"
+                className="font-mono-tech text-[11px] tracking-[0.04em] text-[var(--m-fg-4)] transition-colors duration-200 hover:text-[var(--m-fg)]"
+              >
+                EN
+              </Link>
+              <ThemeEclipse theme={theme} onToggle={toggle} />
             </div>
           </footer>
         </div>
@@ -677,7 +673,7 @@ export function MinimalPage({
       {showProgress ? <MinimalReadingProgress /> : null}
 
       <div
-        className={`relative z-10 mx-auto flex min-h-screen w-full flex-col px-6 pt-14 pb-16 sm:pt-20 ${MINIMAL_PAGE_MAX_WIDTH}`}
+        className={`relative z-10 mx-auto flex min-h-screen w-full flex-col px-6 pt-14 pb-24 sm:pt-20 ${MINIMAL_PAGE_MAX_WIDTH}`}
       >
         <header className="mb-16 flex items-center justify-between text-[13px] leading-none">
           <Link
@@ -695,16 +691,6 @@ export function MinimalPage({
         </header>
 
         <main className="flex-1">{children}</main>
-
-        <footer className="mt-16 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[var(--m-border)] pt-6 text-[11.5px] leading-none text-[var(--m-fg-4)]">
-          <span className="font-mono-tech tracking-[0.02em]">© Zizhen Studio</span>
-          <Link
-            to="/terms"
-            className="minimal-link-underline transition-colors duration-200 hover:text-[var(--m-fg)]"
-          >
-            Terms of Service
-          </Link>
-        </footer>
       </div>
     </div>
   );
