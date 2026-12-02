@@ -84,7 +84,7 @@ export const Route = createFileRoute("/en")({
         name: "Zizhen Zuo",
         alternateName: "左子祯",
         url: `${SITE_URL}/en`,
-        email: "mailto:zuozizhen@gmail.com",
+        email: "mailto:hi@zuozizhen.com",
         jobTitle: "Product Designer & Independent Builder",
         sameAs: [
           "https://twitter.com/zuozizhen",
@@ -165,7 +165,7 @@ function EnglishProfilePage() {
           style={{ animationDelay: "100ms" }}
         >
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <CopyEmailButton label="zuozizhen@gmail.com" />
+            <CopyEmailButton label="hi@zuozizhen.com" />
             {EN_SOCIALS.map((item) => (
               <a
                 key={item.label}

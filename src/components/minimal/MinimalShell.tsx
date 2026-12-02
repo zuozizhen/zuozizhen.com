@@ -14,7 +14,7 @@ export const MINIMAL_SOCIALS = [
   { label: "Substack", href: "https://zuozizhen.substack.com" },
 ] as const;
 
-const EMAIL_ADDRESS = "zuozizhen@gmail.com";
+const EMAIL_ADDRESS = "hi@zuozizhen.com";
 const WECHAT_QR_SRC = "/qrcode.jpg";
 const THEME_STORAGE_KEY = "zuozizhen-minimal-theme";
 /** Locked cover/home card width (centered pages) */
