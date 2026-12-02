@@ -13,6 +13,7 @@ import { Route as WechatRouteImport } from './routes/wechat'
 import { Route as UpRouteImport } from './routes/up'
 import { Route as ResourceRouteImport } from './routes/resource'
 import { Route as LifeosRouteImport } from './routes/lifeos'
+import { Route as EnRouteImport } from './routes/en'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProjectIndexRouteImport } from './routes/project.index'
@@ -38,6 +39,11 @@ const ResourceRoute = ResourceRouteImport.update({
 const LifeosRoute = LifeosRouteImport.update({
   id: '/lifeos',
   path: '/lifeos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnRoute = EnRouteImport.update({
+  id: '/en',
+  path: '/en',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -74,6 +80,7 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/en': typeof EnRoute
   '/lifeos': typeof LifeosRoute
   '/resource': typeof ResourceRoute
   '/up': typeof UpRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/en': typeof EnRoute
   '/lifeos': typeof LifeosRoute
   '/resource': typeof ResourceRoute
   '/up': typeof UpRoute
@@ -99,6 +107,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/en': typeof EnRoute
   '/lifeos': typeof LifeosRoute
   '/resource': typeof ResourceRoute
   '/up': typeof UpRoute
@@ -113,6 +122,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/en'
     | '/lifeos'
     | '/resource'
     | '/up'
@@ -125,6 +135,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/en'
     | '/lifeos'
     | '/resource'
     | '/up'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/en'
     | '/lifeos'
     | '/resource'
     | '/up'
@@ -150,6 +162,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  EnRoute: typeof EnRoute
   LifeosRoute: typeof LifeosRoute
   ResourceRoute: typeof ResourceRoute
   UpRoute: typeof UpRoute
@@ -188,6 +201,13 @@ declare module '@tanstack/react-router' {
       path: '/lifeos'
       fullPath: '/lifeos'
       preLoaderRoute: typeof LifeosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en': {
+      id: '/en'
+      path: '/en'
+      fullPath: '/en'
+      preLoaderRoute: typeof EnRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -238,6 +258,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  EnRoute: EnRoute,
   LifeosRoute: LifeosRoute,
   ResourceRoute: ResourceRoute,
   UpRoute: UpRoute,

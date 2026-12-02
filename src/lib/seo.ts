@@ -16,6 +16,7 @@ export function buildPageHead({
   image,
   type = "website",
   publishedAt,
+  locale = "zh_CN",
   noIndex = false,
   jsonLd,
 }: {
@@ -25,6 +26,7 @@ export function buildPageHead({
   image?: string;
   type?: "website" | "article";
   publishedAt?: string | null;
+  locale?: string;
   noIndex?: boolean;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }) {
@@ -39,7 +41,7 @@ export function buildPageHead({
     { property: "og:type", content: type },
     { property: "og:url", content: canonicalUrl },
     { property: "og:site_name", content: SITE_NAME },
-    { property: "og:locale", content: "zh_CN" },
+    { property: "og:locale", content: locale },
     { name: "twitter:card", content: ogImage ? "summary_large_image" : "summary" },
     { name: "twitter:site", content: "@zuozizhen" },
     { name: "twitter:title", content: title },

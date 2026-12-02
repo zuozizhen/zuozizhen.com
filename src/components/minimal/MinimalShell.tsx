@@ -640,7 +640,16 @@ export function MinimalPage({
               <WechatQrButton />
             </div>
 
-            <ThemeEclipse theme={theme} onToggle={toggle} />
+            <div className="flex shrink-0 items-center gap-3">
+              <Link
+                to="/en"
+                title="English profile"
+                className="font-mono-tech text-[11px] tracking-[0.04em] text-[var(--m-fg-4)] transition-colors duration-200 hover:text-[var(--m-fg)]"
+              >
+                EN
+              </Link>
+              <ThemeEclipse theme={theme} onToggle={toggle} />
+            </div>
           </footer>
         </div>
       </div>
