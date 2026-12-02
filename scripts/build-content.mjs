@@ -172,7 +172,6 @@ const staticRoutes = [
     lastmod: publishedProjects[0]?.publishedAt || latestBlogDate,
     priority: "0.8",
   },
-  { loc: "/resource", lastmod: latestBlogDate, priority: "0.8" },
   { loc: "/about", lastmod: latestBlogDate, priority: "0.7" },
   { loc: "/en", lastmod: latestBlogDate, priority: "0.7" },
   { loc: "/wechat", lastmod: latestBlogDate, priority: "0.5" },

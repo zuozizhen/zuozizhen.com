@@ -23,6 +23,7 @@ export const Route = createFileRoute("/")({
 });
 
 const HOME_ROUTES = ["/project", "/blog", "/about"] as const;
+const STUDIO_URL = "https://studio.zuozizhen.com";
 
 function TemplatePackIcon({ className = "h-[22px] w-[22px]" }: { className?: string }) {
   return (
@@ -82,7 +83,7 @@ function HomePage() {
         void navigate({ to: HOME_ROUTES[activeIdx] });
       } else if (e.key === "t" || e.key === "T") {
         e.preventDefault();
-        void navigate({ to: "/resource" });
+        window.open(STUDIO_URL, "_blank", "noopener,noreferrer");
       } else if (e.key >= "1" && e.key <= String(HOME_ROUTES.length)) {
         const idx = Number(e.key) - 1;
         e.preventDefault();
@@ -113,14 +114,16 @@ function HomePage() {
         </p>
       </header>
 
-      {/* Featured Template Pack */}
+      {/* Featured Template Pack — Zizhen Studio */}
       <section
         className="animate-minimal-enter mb-8"
         style={{ animationDelay: "35ms" }}
         aria-label="极简模版合集"
       >
-        <Link
-          to="/resource"
+        <a
+          href={STUDIO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="group flex items-center justify-between gap-4 rounded-[8px] border border-[var(--m-border)] bg-[var(--m-surface)]/70 px-3.5 py-3 transition-colors duration-200 hover:bg-[var(--m-hover)]"
         >
           <div className="flex min-w-0 items-center gap-3">
@@ -135,16 +138,16 @@ function HomePage() {
                 </span>
               </div>
               <p className="mt-0.5 truncate text-[12.5px] text-[var(--m-fg-3)]">
-                简历与个人年终总结模版 · Figma / Notion
+                简历与个人年终总结模版 · studio.zuozizhen.com
               </p>
             </div>
           </div>
 
           <HairlineArrow
-            direction="right"
-            className="text-[var(--m-fg-3)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--m-fg)]"
+            direction="up-right"
+            className="text-[var(--m-fg-3)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--m-fg)]"
           />
-        </Link>
+        </a>
       </section>
 
       {/* Quiet, optically aligned navigation */}
