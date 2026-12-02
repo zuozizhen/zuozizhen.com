@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WechatRouteImport } from './routes/wechat'
 import { Route as UpRouteImport } from './routes/up'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ResourceRouteImport } from './routes/resource'
 import { Route as LifeosRouteImport } from './routes/lifeos'
 import { Route as EnRouteImport } from './routes/en'
@@ -29,6 +30,11 @@ const WechatRoute = WechatRouteImport.update({
 const UpRoute = UpRouteImport.update({
   id: '/up',
   path: '/up',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResourceRoute = ResourceRouteImport.update({
@@ -83,6 +89,7 @@ export interface FileRoutesByFullPath {
   '/en': typeof EnRoute
   '/lifeos': typeof LifeosRoute
   '/resource': typeof ResourceRoute
+  '/terms': typeof TermsRoute
   '/up': typeof UpRoute
   '/wechat': typeof WechatRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByTo {
   '/en': typeof EnRoute
   '/lifeos': typeof LifeosRoute
   '/resource': typeof ResourceRoute
+  '/terms': typeof TermsRoute
   '/up': typeof UpRoute
   '/wechat': typeof WechatRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -110,6 +118,7 @@ export interface FileRoutesById {
   '/en': typeof EnRoute
   '/lifeos': typeof LifeosRoute
   '/resource': typeof ResourceRoute
+  '/terms': typeof TermsRoute
   '/up': typeof UpRoute
   '/wechat': typeof WechatRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
     | '/en'
     | '/lifeos'
     | '/resource'
+    | '/terms'
     | '/up'
     | '/wechat'
     | '/blog/$slug'
@@ -138,6 +148,7 @@ export interface FileRouteTypes {
     | '/en'
     | '/lifeos'
     | '/resource'
+    | '/terms'
     | '/up'
     | '/wechat'
     | '/blog/$slug'
@@ -151,6 +162,7 @@ export interface FileRouteTypes {
     | '/en'
     | '/lifeos'
     | '/resource'
+    | '/terms'
     | '/up'
     | '/wechat'
     | '/blog/$slug'
@@ -165,6 +177,7 @@ export interface RootRouteChildren {
   EnRoute: typeof EnRoute
   LifeosRoute: typeof LifeosRoute
   ResourceRoute: typeof ResourceRoute
+  TermsRoute: typeof TermsRoute
   UpRoute: typeof UpRoute
   WechatRoute: typeof WechatRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -187,6 +200,13 @@ declare module '@tanstack/react-router' {
       path: '/up'
       fullPath: '/up'
       preLoaderRoute: typeof UpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resource': {
@@ -261,6 +281,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnRoute: EnRoute,
   LifeosRoute: LifeosRoute,
   ResourceRoute: ResourceRoute,
+  TermsRoute: TermsRoute,
   UpRoute: UpRoute,
   WechatRoute: WechatRoute,
   BlogSlugRoute: BlogSlugRoute,
