@@ -173,6 +173,7 @@ const staticRoutes = [
     priority: "0.8",
   },
   { loc: "/about", lastmod: latestBlogDate, priority: "0.7" },
+  { loc: "/mosaic", lastmod: "2026-12-18", priority: "0.7" },
   { loc: "/wechat", lastmod: latestBlogDate, priority: "0.5" },
 ];
 

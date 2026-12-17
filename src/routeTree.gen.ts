@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as WechatRouteImport } from './routes/wechat'
 import { Route as UpRouteImport } from './routes/up'
 import { Route as ResourceRouteImport } from './routes/resource'
+import { Route as MosaicRouteImport } from './routes/mosaic'
 import { Route as LifeosRouteImport } from './routes/lifeos'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as AboutRouteImport } from './routes/about'
@@ -34,6 +35,11 @@ const UpRoute = UpRouteImport.update({
 const ResourceRoute = ResourceRouteImport.update({
   id: '/resource',
   path: '/resource',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MosaicRoute = MosaicRouteImport.update({
+  id: '/mosaic',
+  path: '/mosaic',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LifeosRoute = LifeosRouteImport.update({
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/en': typeof EnRoute
   '/lifeos': typeof LifeosRoute
+  '/mosaic': typeof MosaicRoute
   '/resource': typeof ResourceRoute
   '/up': typeof UpRoute
   '/wechat': typeof WechatRoute
@@ -95,6 +102,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/en': typeof EnRoute
   '/lifeos': typeof LifeosRoute
+  '/mosaic': typeof MosaicRoute
   '/resource': typeof ResourceRoute
   '/up': typeof UpRoute
   '/wechat': typeof WechatRoute
@@ -109,6 +117,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/en': typeof EnRoute
   '/lifeos': typeof LifeosRoute
+  '/mosaic': typeof MosaicRoute
   '/resource': typeof ResourceRoute
   '/up': typeof UpRoute
   '/wechat': typeof WechatRoute
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/en'
     | '/lifeos'
+    | '/mosaic'
     | '/resource'
     | '/up'
     | '/wechat'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/en'
     | '/lifeos'
+    | '/mosaic'
     | '/resource'
     | '/up'
     | '/wechat'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/en'
     | '/lifeos'
+    | '/mosaic'
     | '/resource'
     | '/up'
     | '/wechat'
@@ -164,6 +176,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   EnRoute: typeof EnRoute
   LifeosRoute: typeof LifeosRoute
+  MosaicRoute: typeof MosaicRoute
   ResourceRoute: typeof ResourceRoute
   UpRoute: typeof UpRoute
   WechatRoute: typeof WechatRoute
@@ -194,6 +207,13 @@ declare module '@tanstack/react-router' {
       path: '/resource'
       fullPath: '/resource'
       preLoaderRoute: typeof ResourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mosaic': {
+      id: '/mosaic'
+      path: '/mosaic'
+      fullPath: '/mosaic'
+      preLoaderRoute: typeof MosaicRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lifeos': {
@@ -260,6 +280,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   EnRoute: EnRoute,
   LifeosRoute: LifeosRoute,
+  MosaicRoute: MosaicRoute,
   ResourceRoute: ResourceRoute,
   UpRoute: UpRoute,
   WechatRoute: WechatRoute,
